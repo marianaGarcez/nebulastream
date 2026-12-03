@@ -1,0 +1,28 @@
+# name: demo/PolygonJoin.test
+# description: A variable-sized Polygon column carried through a join. On the old base (sigmod-demo) this aborted the worker and the
+#              polygon had to be projected away before the join; on Leo's extensible-data-types-poc it flows through.
+# groups: [Demo, Meos]
+
+CREATE LOGICAL SOURCE sncb_stream(ts UINT64 NOT NULL, deviceid UINT64 NOT NULL, vbat FLOAT64 NOT NULL, pcfa_mbar FLOAT64 NOT NULL, pcff_mbar FLOAT64 NOT NULL, pcf1_mbar FLOAT64 NOT NULL, pcf2_mbar FLOAT64 NOT NULL, t1_mbar FLOAT64 NOT NULL, t2_mbar FLOAT64 NOT NULL, code1 FLOAT64 NOT NULL, code2 FLOAT64 NOT NULL, gsp_speed FLOAT64 NOT NULL, gps_lat FLOAT64 NOT NULL, gps_lon FLOAT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR sncb_stream TYPE FILE;
+ATTACH FILE small/input_sncb.csv
+
+CREATE LOGICAL SOURCE highrisk_zone(ts UINT64 NOT NULL, zts UINT64 NOT NULL, hlon FLOAT64 NOT NULL, hlat FLOAT64 NOT NULL, polygon Polygon NOT NULL);
+CREATE PHYSICAL SOURCE FOR highrisk_zone TYPE File SET('JSON' AS INPUT_FORMATTER."TYPE");
+ATTACH INLINE
+{"TS": 1722520348, "ZTS": 1722520348, "HLON": 4.3658, "HLAT": 50.6456, "POLYGON": {"vertices": [{"x": 4.35, "y": 50.63}, {"x": 4.38, "y": 50.63}, {"x": 4.38, "y": 50.66}, {"x": 4.35, "y": 50.66}, {"x": 4.35, "y": 50.63}]}}
+{"TS": 1722520358, "ZTS": 1722520358, "HLON": 4.3658, "HLAT": 50.6456, "POLYGON": {"vertices": [{"x": 4.35, "y": 50.63}, {"x": 4.38, "y": 50.63}, {"x": 4.38, "y": 50.66}, {"x": 4.35, "y": 50.66}, {"x": 4.35, "y": 50.63}]}}
+
+# Control: the polygon works fine outside a join.
+SELECT ts, hlon, hlat FROM highrisk_zone WHERE eDwithin(tgeompoint(TemporalPoint(hlon, hlat, ts)), geometry(polygon), FLOAT64(0.01)) INTO FILE('CSV' as "SINK".OUTPUT_FORMAT);
+----
+1722520348,4.3658,50.6456
+1722520358,4.3658,50.6456
+
+# The polygon is carried through the join, and the predicate over it runs after the join, on the joined rows.
+SELECT ts, deviceid, hlon FROM (SELECT * FROM sncb_stream) INNER JOIN (SELECT zts, hlon, hlat, polygon FROM highrisk_zone) ON ts = zts WINDOW TUMBLING(ts, zts, SIZE 100 ms) WHERE eDwithin(tgeompoint(TemporalPoint(hlon, hlat, zts)), geometry(polygon), FLOAT64(0.01)) INTO FILE('CSV' as "SINK".OUTPUT_FORMAT);
+----
+1722520348,3,4.3658
+1722520348,5,4.3658
+1722520358,3,4.3658
+1722520358,5,4.3658
