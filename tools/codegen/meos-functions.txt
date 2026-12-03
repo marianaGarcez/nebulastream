@@ -9602,3 +9602,6 @@ wSum
 # Hand-written aggregates (nes-plugins/MEOS/Runtime/MeosCustomAggregations.cpp)
 clusterDBSCANAgg
 stayLocationsAgg
+
+# Hand-written functions (nes-plugins/MEOS/Runtime/MeosCustomFunctions.cpp)
+tgeompoint(TemporalPointSequence) -> TGEOMPOINT
