@@ -33,6 +33,7 @@ extern "C" {
 #include <meos_quadbin.h>
 #include <meos_raster.h>
 #include <meos_rgeo.h>
+#include <pg_timestamp.h>
 #include <meos_h3.h>
 #include <meos_s2cell.h>
 }
@@ -50,6 +51,4256 @@ namespace NES
 
 namespace
 {
+int8_t* Meos_temporal_num_timestamps_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_num_timestamps(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_num_timestamps");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_temporal_num_timestamps_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_num_timestamps(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_num_timestamps");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_temporal_num_timestamps_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_num_timestamps(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_num_timestamps");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_temporal_num_timestamps_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_num_timestamps(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_num_timestamps");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_temporal_num_timestamps_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_num_timestamps(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_num_timestamps");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_temporal_num_timestamps_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_num_timestamps(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_num_timestamps");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_temporal_num_timestamps_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_num_timestamps(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_num_timestamps");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_temporal_num_timestamps_19(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_num_timestamps(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_num_timestamps");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_temporal_segm_duration_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_0_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_1_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_2_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_3_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_4_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, true, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_5_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_6(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_6_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_7(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_7_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_8(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_8_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_9(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(MeosRuntime::number<bool>(a2)));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segm_duration_9_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_segm_duration(static_cast<Temporal*>(v0.get()), t1, false, static_cast<bool>(true));
+    std::free(t1);
+    MeosRuntime::raised("temporal_segm_duration");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_segments_0(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_1(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_2(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_3(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_4(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_5(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_6(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_7(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_8(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_9(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_10(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_11(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_segments_19(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_segments(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_segments");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequence_n_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_1(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_5(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_6(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_7(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_8(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_9(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_10(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_11(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_12(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_13(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_14(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_15(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_16(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_17(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_18(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequence_n_19(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_sequence_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("temporal_sequence_n");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_sequences_0(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_1(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_2(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_3(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_4(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_5(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_6(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_7(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_8(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_9(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_10(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_11(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_sequences_19(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = temporal_sequences(static_cast<Temporal*>(v0.get()), &length0);
+    MeosRuntime::raised("temporal_sequences");
+    return MeosRuntime::array(
+        reinterpret_cast<void**>(r),
+        static_cast<int>(length0),
+        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
+}
+
+int8_t* Meos_temporal_start_instant_0(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_1(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_2(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_3(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_4(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_5(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_6(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_7(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_8(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_9(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_10(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_11(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_instant_19(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_instant(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_instant");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_0(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_1(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_2(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_3(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_4(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_5(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_6(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_7(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_8(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_9(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_10(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_11(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_sequence_19(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_start_sequence(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_sequence");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_start_timestamptz_0(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_1(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_2(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_3(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_4(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_5(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_6(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_7(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_8(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_9(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_10(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_11(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_start_timestamptz_19(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<uint64_t>(out, uint64_t{});
+    }
+    meos_errno_reset();
+    auto r = temporal_start_timestamptz(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_start_timestamptz");
+    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
+}
+
+int8_t* Meos_temporal_stops_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t2 = interval_in(MeosRuntime::text(a2).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t2 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), t2);
+    std::free(t2);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t2 = interval_in(MeosRuntime::text(a2).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t2 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), t2);
+    std::free(t2);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t2 = interval_in(MeosRuntime::text(a2).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t2 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), t2);
+    std::free(t2);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), 0.0, t1);
+    std::free(t1);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), 0.0, t1);
+    std::free(t1);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t2 = interval_in(MeosRuntime::text(a2).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t2 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), t2);
+    std::free(t2);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_6(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t2 = interval_in(MeosRuntime::text(a2).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t2 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), t2);
+    std::free(t2);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_7(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t2 = interval_in(MeosRuntime::text(a2).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t2 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), t2);
+    std::free(t2);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_8(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t2 = interval_in(MeosRuntime::text(a2).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t2 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), t2);
+    std::free(t2);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_9(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t2 = interval_in(MeosRuntime::text(a2).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t2 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), t2);
+    std::free(t2);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_stops_10(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto t1 = interval_in(MeosRuntime::text(a1).c_str(), -1);
+    MeosRuntime::raised("interval_in");
+    if (t1 == nullptr)
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_stops(static_cast<Temporal*>(v0.get()), 0.0, t1);
+    std::free(t1);
+    MeosRuntime::raised("temporal_stops");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_subtype_0(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_1(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_2(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_3(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_4(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_5(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_6(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_7(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_8(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_9(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_10(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_11(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_subtype_19(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_subtype(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_subtype");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_0(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_1(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_2(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_3(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_4(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_5(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_6(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_7(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_8(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_9(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_10(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_11(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_basetype_name_19(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_basetype_name(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_basetype_name");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::bytes(r, std::strlen(r));
+}
+
+int8_t* Meos_temporal_time_0(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_1(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_2(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_3(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_4(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_5(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_6(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_7(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_8(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_9(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_10(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_11(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_12(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_13(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_14(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_15(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_16(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_17(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
+int8_t* Meos_temporal_time_18(int8_t* a0, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = temporal_time(static_cast<Temporal*>(v0.get()));
+    MeosRuntime::raised("temporal_time");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
+}
+
 int8_t* Meos_temporal_time_19(int8_t* a0, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -609,4216 +4860,3278 @@ int8_t* Meos_temporal_timestamptz_n_10(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
 }
 
-int8_t* Meos_temporal_timestamptz_n_11(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_timestamptz_n_12(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_timestamptz_n_13(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_timestamptz_n_14(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_timestamptz_n_15(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_timestamptz_n_16(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_timestamptz_n_17(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_timestamptz_n_18(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_timestamptz_n_19(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    TimestampTz value{};
-    meos_errno_reset();
-    const bool found = temporal_timestamptz_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("temporal_timestamptz_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_temporal_upper_inc_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_2(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_3(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_4(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_5(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_6(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_7(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_8(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_9(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_10(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_11(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_12(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_13(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_14(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_15(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_16(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_17(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_18(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_upper_inc_19(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = temporal_upper_inc(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_upper_inc");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_temporal_valueset_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_2(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_3(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_4(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_5(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_6(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_7(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_8(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_9(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_10(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_11(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_12(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_13(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_14(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_15(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_16(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_17(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_valueset_18(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_valueset(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_valueset");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_tfloat_end_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tfloat_end_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tfloat_end_value");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tfloat_min_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tfloat_min_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tfloat_min_value");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tfloat_max_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tfloat_max_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tfloat_max_value");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tfloat_start_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tfloat_start_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tfloat_start_value");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tfloat_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tfloat_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tfloat_value");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tfloat_value_at_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    double value{};
-    meos_errno_reset();
-    const bool found = tfloat_value_at_timestamptz(
-        static_cast<Temporal*>(v0.get()), MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)), true, &value);
-    MeosRuntime::raised("tfloat_value_at_timestamptz");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tfloat_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    double value{};
-    meos_errno_reset();
-    const bool found = tfloat_value_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("tfloat_value_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_2(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_3(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_4(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_5(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_6(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_7(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_8(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_9(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_10(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_11(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_12(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_13(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_14(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_15(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_16(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_17(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_18(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tinstant_timestamptz_19(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<uint64_t>(out, uint64_t{});
-    }
-    meos_errno_reset();
-    auto r = tinstant_timestamptz(static_cast<TInstant*>(v0.get()));
-    MeosRuntime::raised("tinstant_timestamptz");
-    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));
-}
-
-int8_t* Meos_tint_end_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int32_t>(out, int32_t{});
-    }
-    meos_errno_reset();
-    auto r = tint_end_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tint_end_value");
-    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
-}
-
-int8_t* Meos_tbigint_end_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int64_t>(out, int64_t{});
-    }
-    meos_errno_reset();
-    auto r = tbigint_end_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tbigint_end_value");
-    return MeosRuntime::number<int64_t>(out, static_cast<int64_t>(r));
-}
-
-int8_t* Meos_tint_max_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int32_t>(out, int32_t{});
-    }
-    meos_errno_reset();
-    auto r = tint_max_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tint_max_value");
-    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
-}
-
-int8_t* Meos_tbigint_max_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int64_t>(out, int64_t{});
-    }
-    meos_errno_reset();
-    auto r = tbigint_max_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tbigint_max_value");
-    return MeosRuntime::number<int64_t>(out, static_cast<int64_t>(r));
-}
-
-int8_t* Meos_tint_min_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int32_t>(out, int32_t{});
-    }
-    meos_errno_reset();
-    auto r = tint_min_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tint_min_value");
-    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
-}
-
-int8_t* Meos_tbigint_min_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int64_t>(out, int64_t{});
-    }
-    meos_errno_reset();
-    auto r = tbigint_min_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tbigint_min_value");
-    return MeosRuntime::number<int64_t>(out, static_cast<int64_t>(r));
-}
-
-int8_t* Meos_tint_start_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int32_t>(out, int32_t{});
-    }
-    meos_errno_reset();
-    auto r = tint_start_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tint_start_value");
-    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
-}
-
-int8_t* Meos_tbigint_start_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int64_t>(out, int64_t{});
-    }
-    meos_errno_reset();
-    auto r = tbigint_start_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tbigint_start_value");
-    return MeosRuntime::number<int64_t>(out, static_cast<int64_t>(r));
-}
-
-int8_t* Meos_tint_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int32_t>(out, int32_t{});
-    }
-    meos_errno_reset();
-    auto r = tint_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tint_value");
-    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
-}
-
-int8_t* Meos_tbigint_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int64_t>(out, int64_t{});
-    }
-    meos_errno_reset();
-    auto r = tbigint_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tbigint_value");
-    return MeosRuntime::number<int64_t>(out, static_cast<int64_t>(r));
-}
-
-int8_t* Meos_tbigint_value_at_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int64_t>(out, int64_t{});
-    }
-    int64_t value{};
-    meos_errno_reset();
-    const bool found = tbigint_value_at_timestamptz(
-        static_cast<Temporal*>(v0.get()), MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)), true, &value);
-    MeosRuntime::raised("tbigint_value_at_timestamptz");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<int64_t>(out, static_cast<int64_t>(r));
-}
-
-int8_t* Meos_tint_value_at_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int32_t>(out, int32_t{});
-    }
-    int value{};
-    meos_errno_reset();
-    const bool found = tint_value_at_timestamptz(
-        static_cast<Temporal*>(v0.get()), MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)), true, &value);
-    MeosRuntime::raised("tint_value_at_timestamptz");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
-}
-
-int8_t* Meos_tint_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int32_t>(out, int32_t{});
-    }
-    int value{};
-    meos_errno_reset();
-    const bool found = tint_value_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("tint_value_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
-}
-
-int8_t* Meos_tbigint_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<int64_t>(out, int64_t{});
-    }
-    int64_t value{};
-    meos_errno_reset();
-    const bool found = tbigint_value_n(static_cast<Temporal*>(v0.get()), static_cast<int64_t>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("tbigint_value_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    return MeosRuntime::number<int64_t>(out, static_cast<int64_t>(r));
-}
-
-int8_t* Meos_tnumber_avg_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_avg_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_avg_value");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_avg_value_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_avg_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_avg_value");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_avg_value_2(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_avg_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_avg_value");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_integral_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_integral(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_integral");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_integral_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_integral(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_integral");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_integral_2(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_integral(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_integral");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_twavg_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_twavg(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_twavg");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_twavg_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_twavg(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_twavg");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_twavg_2(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<double>(out, double{});
-    }
-    meos_errno_reset();
-    auto r = tnumber_twavg(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_twavg");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_tnumber_valuespans_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = tnumber_valuespans(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_valuespans");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_tnumber_valuespans_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = tnumber_valuespans(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_valuespans");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_tnumber_valuespans_2(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = tnumber_valuespans(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("tnumber_valuespans");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_ttext_end_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = ttext_end_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("ttext_end_value");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    size_t size = 0;
-    char* w = text_out(r, &size);
-    std::free(r);
-    return MeosRuntime::string(w);
-}
-
-int8_t* Meos_ttext_max_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = ttext_max_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("ttext_max_value");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    size_t size = 0;
-    char* w = text_out(r, &size);
-    std::free(r);
-    return MeosRuntime::string(w);
-}
-
-int8_t* Meos_ttext_min_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = ttext_min_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("ttext_min_value");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    size_t size = 0;
-    char* w = text_out(r, &size);
-    std::free(r);
-    return MeosRuntime::string(w);
-}
-
-int8_t* Meos_ttext_start_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = ttext_start_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("ttext_start_value");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    size_t size = 0;
-    char* w = text_out(r, &size);
-    std::free(r);
-    return MeosRuntime::string(w);
-}
-
-int8_t* Meos_ttext_value_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = ttext_value(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("ttext_value");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    size_t size = 0;
-    char* w = text_out(r, &size);
-    std::free(r);
-    return MeosRuntime::string(w);
-}
-
-int8_t* Meos_ttext_value_at_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    text* value{};
-    meos_errno_reset();
-    const bool found = ttext_value_at_timestamptz(
-        static_cast<Temporal*>(v0.get()), MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)), true, &value);
-    MeosRuntime::raised("ttext_value_at_timestamptz");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    size_t size = 0;
-    char* w = text_out(r, &size);
-    std::free(r);
-    return MeosRuntime::string(w);
-}
-
-int8_t* Meos_ttext_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    text* value{};
-    meos_errno_reset();
-    const bool found = ttext_value_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
-    MeosRuntime::raised("ttext_value_n");
-    if (!found)
-    {
-        return MeosRuntime::absent();
-    }
-    auto r = value;
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    size_t size = 0;
-    char* w = text_out(r, &size);
-    std::free(r);
-    return MeosRuntime::string(w);
-}
-
-int8_t* Meos_float_degrees_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    meos_errno_reset();
-    auto r = float_degrees(static_cast<double>(MeosRuntime::number<double>(a0)), static_cast<bool>(MeosRuntime::number<bool>(a1)));
-    MeosRuntime::raised("float_degrees");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_float_degrees_0_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    meos_errno_reset();
-    auto r = float_degrees(static_cast<double>(MeosRuntime::number<double>(a0)), static_cast<bool>(false));
-    MeosRuntime::raised("float_degrees");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_float_round_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    meos_errno_reset();
-    auto r = float_round(static_cast<double>(MeosRuntime::number<double>(a0)), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("float_round");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_float_round_0_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    meos_errno_reset();
-    auto r = float_round(static_cast<double>(MeosRuntime::number<double>(a0)), static_cast<int>(0));
-    MeosRuntime::raised("float_round");
-    return MeosRuntime::number<double>(out, static_cast<double>(r));
-}
-
-int8_t* Meos_temparr_round_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_0_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_1_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_2_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_3_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_4_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_5(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_5_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_6(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_6_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_7(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_7_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_8(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_8_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_9(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(
-        static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temparr_round_9_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temparr_round(static_cast<const Temporal**>(static_cast<void*>(v0.get())), v0.count(), static_cast<int>(0));
-    MeosRuntime::raised("temparr_round");
-    return MeosRuntime::array(
-        reinterpret_cast<void**>(r),
-        static_cast<int>(v0.count()),
-        [](const void* e) { return static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(e))); });
-}
-
-int8_t* Meos_temporal_occurrence_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_6(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_7(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_8(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_9(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_10(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_11(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_12(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_13(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_14(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_15(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_16(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_17(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_18(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_19(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a2)));
-    MeosRuntime::raised("temporal_occurrence");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_6(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_7(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_8(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_9(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_10(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_11(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_12(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_13(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_14(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_15(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_16(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_17(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_18(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_occurrence_origins_19(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v2{a2};
-    if (v2.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v3{a3};
-    if (v3.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_occurrence_origins(
-        static_cast<Temporal*>(v0.get()),
-        MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)),
-        static_cast<Set*>(v2.get()),
-        static_cast<Span*>(v3.get()));
-    MeosRuntime::raised("temporal_occurrence_origins");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_0_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_1_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_2_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_3_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_4_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_5(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_5_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_6(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_6_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_7(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_7_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_8(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_8_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_9(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_round_9_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_round(static_cast<Temporal*>(v0.get()), static_cast<int>(0));
-    MeosRuntime::raised("temporal_round");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_5(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_6(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_7(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_8(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_9(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_10(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_11(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_12(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_13(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_14(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_15(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_16(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_17(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_18(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_set_interp_19(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const std::string s1 = MeosRuntime::text(a1);
-    meos_errno_reset();
-    auto r = temporal_set_interp(static_cast<Temporal*>(v0.get()), interptype_from_string(s1.c_str()));
-    MeosRuntime::raised("temporal_set_interp");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_as_tinstant_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_as_tinstant(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_as_tinstant");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_as_tinstant_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_as_tinstant(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_as_tinstant");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_as_tinstant_2(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_as_tinstant(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_as_tinstant");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_as_tinstant_3(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_as_tinstant(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_as_tinstant");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_as_tinstant_4(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_as_tinstant(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_as_tinstant");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_temporal_as_tinstant_5(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = temporal_as_tinstant(static_cast<Temporal*>(v0.get()));
-    MeosRuntime::raised("temporal_as_tinstant");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
-}
-
 void describe(PluginDescriptor& descriptor)
 {
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_num_timestamps_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_num_timestamps_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_num_timestamps_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_num_timestamps_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_num_timestamps_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_num_timestamps_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_num_timestamps_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_num_timestamps_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_num_timestamps_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_num_timestamps_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_num_timestamps_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_num_timestamps_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_num_timestamps_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_num_timestamps_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_num_timestamps_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_num_timestamps_19},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_0_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_0_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_1},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_1_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_1_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_2_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_2_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_3_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_3_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_4_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_4_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_5},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_5_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_5_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_6},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_6_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_6_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_7},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_7_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_7_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_8},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_8_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_8_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_9},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segm_duration_9_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segm_duration_9_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_0},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_1},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_2},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_3},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_4},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_5},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_6},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_7},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_8},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_9},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_10},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_11},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_segments_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_segments_19},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_0},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_1},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_2},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_3},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_4},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_5},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_6},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_7},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_8},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_9},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_10},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_11},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_12},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_13},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_14},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_15},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_16},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_17},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_18},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequence_n_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequence_n_19},
+                    {DataType::Type::VARSIZED, DataType::Type::INT32},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_0},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_1},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_2},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_3},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_4},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_5},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_6},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_7},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_8},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_9},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_10},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_11},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_sequences_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_sequences_19},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_0},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_1},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_2},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_3},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_4},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_5},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_6},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_7},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_8},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_9},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_10},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_11},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_instant_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_instant_19},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_0},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_1},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_2},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_3},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_4},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_5},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_6},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_7},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_8},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_9},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_10},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_11},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_sequence_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_sequence_19},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_0},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_1},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_2},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_3},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_4},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_5},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_6},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_7},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_8},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_9},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_10},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_11},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_start_timestamptz_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_start_timestamptz_19},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::UINT64,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_0},
+                    {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_1},
+                    {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_2},
+                    {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_5},
+                    {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_6},
+                    {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_7},
+                    {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_8},
+                    {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_9},
+                    {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_stops_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_stops_10},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    true,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_0},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_1},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_2},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_3},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_4},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_5},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_6},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_7},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_8},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_9},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_10},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_11},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_subtype_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_subtype_19},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_0},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_1},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_2},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_3},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_4},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_5},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_6},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_7},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_8},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_9},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_10},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_11},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_basetype_name_19",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_basetype_name_19},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_0},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_1},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_2},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_3},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_4},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_5",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_5},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_6",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_6},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_7",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_7},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_8",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_8},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_9",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_9},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_10",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_10},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_11",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_11},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_12",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_12},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_13",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_13},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_14",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_14},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_15",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_15},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_16",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_16},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_17",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_17},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_temporal_time_18",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_temporal_time_18},
+                    {DataType::Type::VARSIZED},
+                    DataType::Type::VARSIZED,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
     descriptor.entries.push_back(EntryProvision{
         .registryClassName = "PhysicalFunctionRegistry",
         .key = "Meos_temporal_time_19",
@@ -5295,3276 +8608,6 @@ void describe(PluginDescriptor& descriptor)
                     {DataType::Type::VARSIZED, DataType::Type::INT32},
                     DataType::Type::UINT64,
                     true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_11",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_11},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_12",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_12},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_13",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_13},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_14",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_14},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_15",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_15},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_16",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_16},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_17",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_17},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_18",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_18},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_timestamptz_n_19",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_timestamptz_n_19},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::UINT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_2},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_3},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_4},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_5},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_6},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_7},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_8},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_9},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_10",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_10},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_11",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_11},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_12",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_12},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_13",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_13},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_14",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_14},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_15",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_15},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_16",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_16},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_17",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_17},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_18",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_18},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_upper_inc_19",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_upper_inc_19},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_2},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_3},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_4},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_5},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_6},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_7},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_8},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_9},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_10",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_10},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_11",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_11},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_12",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_12},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_13",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_13},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_14",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_14},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_15",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_15},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_16",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_16},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_17",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_17},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_valueset_18",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_valueset_18},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tfloat_end_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tfloat_end_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tfloat_min_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tfloat_min_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tfloat_max_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tfloat_max_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tfloat_start_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tfloat_start_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tfloat_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tfloat_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tfloat_value_at_timestamptz_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tfloat_value_at_timestamptz_0},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64},
-                    DataType::Type::FLOAT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tfloat_value_n_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tfloat_value_n_0},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::FLOAT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_2},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_3},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_4},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_5},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_6},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_7},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_8},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_9},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_10",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_10},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_11",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_11},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_12",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_12},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_13",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_13},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_14",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_14},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_15",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_15},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_16",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_16},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_17",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_17},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_18",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_18},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tinstant_timestamptz_19",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tinstant_timestamptz_19},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::UINT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tint_end_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tint_end_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT32,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tbigint_end_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tbigint_end_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tint_max_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tint_max_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT32,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tbigint_max_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tbigint_max_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tint_min_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tint_min_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT32,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tbigint_min_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tbigint_min_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tint_start_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tint_start_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT32,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tbigint_start_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tbigint_start_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tint_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tint_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT32,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tbigint_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tbigint_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::INT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tbigint_value_at_timestamptz_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tbigint_value_at_timestamptz_0},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64},
-                    DataType::Type::INT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tint_value_at_timestamptz_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tint_value_at_timestamptz_0},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64},
-                    DataType::Type::INT32,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tint_value_n_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tint_value_n_0},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::INT32,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tbigint_value_n_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tbigint_value_n_0},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::INT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_avg_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_avg_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_avg_value_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_avg_value_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_avg_value_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_avg_value_2},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_integral_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_integral_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_integral_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_integral_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_integral_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_integral_2},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_twavg_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_twavg_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_twavg_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_twavg_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_twavg_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_twavg_2},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::FLOAT64,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_valuespans_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_valuespans_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_valuespans_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_valuespans_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_tnumber_valuespans_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_tnumber_valuespans_2},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_ttext_end_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_ttext_end_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_ttext_max_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_ttext_max_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_ttext_min_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_ttext_min_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_ttext_start_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_ttext_start_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_ttext_value_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_ttext_value_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_ttext_value_at_timestamptz_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_ttext_value_at_timestamptz_0},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_ttext_value_n_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_ttext_value_n_0},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_float_degrees_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_float_degrees_0},
-                    {DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_float_degrees_0_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_float_degrees_0_1},
-                    {DataType::Type::FLOAT64},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_float_round_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_float_round_0},
-                    {DataType::Type::FLOAT64, DataType::Type::INT32},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_float_round_0_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_float_round_0_1},
-                    {DataType::Type::FLOAT64},
-                    DataType::Type::FLOAT64,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_0},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_0_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_0_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_1},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_1_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_1_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_2},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_2_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_2_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_3},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_3_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_3_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_4},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_4_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_4_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_5},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_5_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_5_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_6},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_6_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_6_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_7},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_7_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_7_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_8},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_8_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_8_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_9},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temparr_round_9_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temparr_round_9_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_0},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_1},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_2},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_3},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_4},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_5},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_6},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_7},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_8},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_9},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_10",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_10},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_11",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_11},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_12",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_12},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_13",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_13},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_14",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_14},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_15",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_15},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_16",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_16},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_17",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_17},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_18",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_18},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_19",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_19},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::UINT64},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_0},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_1},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_2},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_3},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_4},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_5},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_6},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_7},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_8},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_9},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_10",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_10},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_11",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_11},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_12",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_12},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_13",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_13},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_14",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_14},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_15",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_15},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_16",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_16},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_17",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_17},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_18",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_18},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_occurrence_origins_19",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_occurrence_origins_19},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64, DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    true,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_0},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_0_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_0_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_1},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_1_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_1_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_2},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_2_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_2_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_3},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_3_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_3_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_4},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_4_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_4_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_5},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_5_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_5_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_6},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_6_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_6_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_7},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_7_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_7_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_8},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_8_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_8_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_9},
-                    {DataType::Type::VARSIZED, DataType::Type::INT32},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_round_9_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_round_9_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_0},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_1},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_2},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_3},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_4},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_5},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_6},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_7},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_8},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_9},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_10",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_10},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_11",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_11},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_12",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_12},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_13",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_13},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_14",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_14},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_15",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_15},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_16",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_16},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_17",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_17},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_18",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_18},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_set_interp_19",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_set_interp_19},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_as_tinstant_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_as_tinstant_0},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_as_tinstant_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_as_tinstant_1},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_as_tinstant_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_as_tinstant_2},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_as_tinstant_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_as_tinstant_3},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_as_tinstant_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_as_tinstant_4},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_temporal_as_tinstant_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_temporal_as_tinstant_5},
-                    {DataType::Type::VARSIZED},
-                    DataType::Type::VARSIZED,
-                    false,
                     std::move(arguments.childFunctions),
                     std::move(arguments.inputTypes),
                     std::move(arguments.outputType));

@@ -43,19 +43,21 @@ The hand-written runtime the generated code runs on lives in `nes-plugins/MEOS/R
    ```
 
 `--functions` limits generation to a list of SQL names. Without it, the whole catalog is generated
-(1,219 functions over 9,141 SQL signatures). `--aggregates` also emits the MEOS aggregates (25, over 271
+(1,261 functions over 9,571 SQL signatures). `--aggregates` also emits the MEOS aggregates (25, over 271
 overloads), run by `MeosAggregateRuntime.hpp` and reached through the parser's fallback to plugin aggregations.
 The checked-in tree is generated with `--aggregates` over the whole catalog.
 
-`meos-functions.txt` lists every generated function and signature (`name(args) -> result`) and the aggregates.
+`meos-functions.txt` lists every generated function and signature (`name(args) -> result`), the aggregates, and the
+hand-written aggregates (`stayLocationsAgg`, `clusterDBSCANAgg`, in `nes-plugins/MEOS/Runtime/MeosCustomAggregations.cpp`).
 
 ## Not ported yet
 
 - Value (de)serializers for the types' text in sources and sinks: this branch has no
   `ValueSerializerRegistry` until it is rebased onto main (Leo's serializers). Until then, text goes in and
   out through generated functions (`tgeompointFromText`, `asText`).
-- Signatures over `interval` (275) and `date` (74): no NebulaStream type carries them yet (also missing in
-  MobilityNebula). Functions answering rows (`timeSplit`, tiles) and array arguments (`...Pairs`) need table
-  functions and arrays in NebulaStream.
+- An `interval` or `date` is carried as its text (`'20 minutes'`, `'2000-01-01'`), read and written by MEOS's
+  own codec (`SQL_AS_TEXT`), NebulaStream having neither type; a native type (Leo's `Date`) can replace it later.
+- Functions answering rows (`timeSplit`, tiles) and array arguments (`...Pairs`) need table functions and
+  arrays in NebulaStream.
 - MEOS-typed constants as aggregate arguments.
 - CI drift check (`--check`), committed catalog snapshot, and `surface.yaml`.

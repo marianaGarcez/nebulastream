@@ -33,6 +33,7 @@ extern "C" {
 #include <meos_quadbin.h>
 #include <meos_raster.h>
 #include <meos_rgeo.h>
+#include <pg_timestamp.h>
 #include <meos_h3.h>
 #include <meos_s2cell.h>
 }
@@ -50,6 +51,671 @@ namespace NES
 
 namespace
 {
+int8_t* Meos_span_le_1(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_le(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_le");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_le_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_le(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_le");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_le_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_le(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_le");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_le_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_le(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_le");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_lt_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_lt(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_lt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_lt_1(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_lt(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_lt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_lt_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_lt(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_lt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_lt_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_lt(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_lt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_lt_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_lt(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_lt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_ne_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_ne(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_ne");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_ne_1(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_ne(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_ne");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_ne_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_ne(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_ne");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_ne_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_ne(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_ne");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_span_ne_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = span_ne(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("span_ne");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_cmp_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = spanset_cmp(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_cmp");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_spanset_cmp_1(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = spanset_cmp(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_cmp");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_spanset_cmp_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = spanset_cmp(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_cmp");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_spanset_cmp_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = spanset_cmp(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_cmp");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_spanset_cmp_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<int32_t>(out, int32_t{});
+    }
+    meos_errno_reset();
+    auto r = spanset_cmp(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_cmp");
+    return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
+}
+
+int8_t* Meos_spanset_eq_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_eq(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_eq");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_eq_1(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_eq(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_eq");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_eq_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_eq(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_eq");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_eq_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_eq(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_eq");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_eq_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_eq(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_eq");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_ge_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_ge(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_ge");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_ge_1(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_ge(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_ge");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_ge_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_ge(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_ge");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_ge_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_ge(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_ge");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_ge_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_ge(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_ge");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_gt_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_gt(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_gt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_gt_1(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_gt(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_gt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_gt_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_gt(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_gt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_gt_3(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_gt(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_gt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_gt_4(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_gt(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_gt");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_spanset_le_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = spanset_le(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("spanset_le");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
 int8_t* Meos_spanset_le_1(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -1340,6 +2006,23 @@ int8_t* Meos_adjacent_span_bigint_0(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
+int8_t* Meos_adjacent_span_date_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto t1 = date_in(MeosRuntime::text(a1).c_str());
+    MeosRuntime::raised("date_in");
+    meos_errno_reset();
+    auto r = adjacent_span_date(static_cast<Span*>(v0.get()), t1);
+    MeosRuntime::raised("adjacent_span_date");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
 int8_t* Meos_adjacent_span_float_0(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -1600,6 +2283,40 @@ int8_t* Meos_adjacent_bigint_spanset_0(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
+int8_t* Meos_adjacent_date_span_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    meos_errno_reset();
+    auto t0 = date_in(MeosRuntime::text(a0).c_str());
+    MeosRuntime::raised("date_in");
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = adjacent_date_span(t0, static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("adjacent_date_span");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_adjacent_date_spanset_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    meos_errno_reset();
+    auto t0 = date_in(MeosRuntime::text(a0).c_str());
+    MeosRuntime::raised("date_in");
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = adjacent_date_spanset(t0, static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("adjacent_date_spanset");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
 int8_t* Meos_adjacent_float_span_0(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -1695,6 +2412,23 @@ int8_t* Meos_adjacent_spanset_bigint_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = adjacent_spanset_bigint(static_cast<SpanSet*>(v0.get()), static_cast<int64_t>(MeosRuntime::number<int64_t>(a1)));
     MeosRuntime::raised("adjacent_spanset_bigint");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_adjacent_spanset_date_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto t1 = date_in(MeosRuntime::text(a1).c_str());
+    MeosRuntime::raised("date_in");
+    meos_errno_reset();
+    auto r = adjacent_spanset_date(static_cast<SpanSet*>(v0.get()), t1);
+    MeosRuntime::raised("adjacent_spanset_date");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
@@ -1969,6 +2703,57 @@ int8_t* Meos_contained_bigint_spanset_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = contained_bigint_spanset(static_cast<int64_t>(MeosRuntime::number<int64_t>(a0)), static_cast<SpanSet*>(v1.get()));
     MeosRuntime::raised("contained_bigint_spanset");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_contained_date_set_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    meos_errno_reset();
+    auto t0 = date_in(MeosRuntime::text(a0).c_str());
+    MeosRuntime::raised("date_in");
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = contained_date_set(t0, static_cast<Set*>(v1.get()));
+    MeosRuntime::raised("contained_date_set");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_contained_date_span_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    meos_errno_reset();
+    auto t0 = date_in(MeosRuntime::text(a0).c_str());
+    MeosRuntime::raised("date_in");
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = contained_date_span(t0, static_cast<Span*>(v1.get()));
+    MeosRuntime::raised("contained_date_span");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
+int8_t* Meos_contained_date_spanset_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    meos_errno_reset();
+    auto t0 = date_in(MeosRuntime::text(a0).c_str());
+    MeosRuntime::raised("date_in");
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto r = contained_date_spanset(t0, static_cast<SpanSet*>(v1.get()));
+    MeosRuntime::raised("contained_date_spanset");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
@@ -2851,6 +3636,23 @@ int8_t* Meos_contains_set_bigint_0(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
+int8_t* Meos_contains_set_date_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto t1 = date_in(MeosRuntime::text(a1).c_str());
+    MeosRuntime::raised("date_in");
+    meos_errno_reset();
+    auto r = contains_set_date(static_cast<Set*>(v0.get()), t1);
+    MeosRuntime::raised("contains_set_date");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
 int8_t* Meos_contains_set_float_0(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -3266,6 +4068,23 @@ int8_t* Meos_contains_span_bigint_0(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
+int8_t* Meos_contains_span_date_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto t1 = date_in(MeosRuntime::text(a1).c_str());
+    MeosRuntime::raised("date_in");
+    meos_errno_reset();
+    auto r = contains_span_date(static_cast<Span*>(v0.get()), t1);
+    MeosRuntime::raised("contains_span_date");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
 int8_t* Meos_contains_span_float_0(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -3512,6 +4331,23 @@ int8_t* Meos_contains_spanset_bigint_0(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
+int8_t* Meos_contains_spanset_date_0(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::number<bool>(out, bool{});
+    }
+    meos_errno_reset();
+    auto t1 = date_in(MeosRuntime::text(a1).c_str());
+    MeosRuntime::raised("date_in");
+    meos_errno_reset();
+    auto r = contains_spanset_date(static_cast<SpanSet*>(v0.get()), t1);
+    MeosRuntime::raised("contains_spanset_date");
+    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+}
+
 int8_t* Meos_contains_spanset_float_0(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -3616,858 +4452,533 @@ int8_t* Meos_contains_spanset_span_3(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
-int8_t* Meos_contains_spanset_span_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = contains_spanset_span(static_cast<SpanSet*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("contains_spanset_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_contains_spanset_spanset_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = contains_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("contains_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_contains_spanset_spanset_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = contains_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("contains_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_contains_spanset_spanset_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = contains_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("contains_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_contains_spanset_spanset_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = contains_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("contains_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_contains_spanset_spanset_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = contains_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("contains_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_contains_spanset_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = contains_spanset_timestamptz(static_cast<SpanSet*>(v0.get()), MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)));
-    MeosRuntime::raised("contains_spanset_timestamptz");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_5(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_6(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_7(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_8(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_9(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_10(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_11(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_12(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_13(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_14(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_15(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_16(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_set_set_17(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_set_set(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()));
-    MeosRuntime::raised("overlaps_set_set");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_span_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_span(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_span_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_span(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_span_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_span(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_span_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_span(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_span_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_span(static_cast<Span*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_spanset_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_spanset(static_cast<Span*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_spanset_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_spanset(static_cast<Span*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_spanset_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_spanset(static_cast<Span*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_spanset_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_spanset(static_cast<Span*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_span_spanset_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_span_spanset(static_cast<Span*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_span_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_span_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_span(static_cast<SpanSet*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_span_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_span(static_cast<SpanSet*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_span_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_span(static_cast<SpanSet*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_span_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_span(static_cast<SpanSet*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_span_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_span(static_cast<SpanSet*>(v0.get()), static_cast<Span*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_span");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_spanset_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_spanset_1(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_spanset_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_spanset_3(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
-int8_t* Meos_overlaps_spanset_spanset_4(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = overlaps_spanset_spanset(static_cast<SpanSet*>(v0.get()), static_cast<SpanSet*>(v1.get()));
-    MeosRuntime::raised("overlaps_spanset_spanset");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
-}
-
 void describe(PluginDescriptor& descriptor)
 {
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_le_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_le_1},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_le_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_le_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_le_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_le_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_le_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_le_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_lt_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_lt_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_lt_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_lt_1},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_lt_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_lt_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_lt_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_lt_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_lt_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_lt_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_ne_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_ne_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_ne_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_ne_1},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_ne_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_ne_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_ne_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_ne_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_span_ne_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_span_ne_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_cmp_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_cmp_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_cmp_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_cmp_1},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_cmp_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_cmp_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_cmp_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_cmp_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_cmp_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_cmp_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::INT32,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_eq_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_eq_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_eq_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_eq_1},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_eq_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_eq_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_eq_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_eq_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_eq_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_eq_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_ge_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_ge_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_ge_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_ge_1},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_ge_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_ge_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_ge_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_ge_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_ge_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_ge_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_gt_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_gt_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_gt_1",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_gt_1},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_gt_2",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_gt_2},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_gt_3",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_gt_3},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_gt_4",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_gt_4},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_spanset_le_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_spanset_le_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
     descriptor.entries.push_back(EntryProvision{
         .registryClassName = "PhysicalFunctionRegistry",
         .key = "Meos_spanset_le_1",
@@ -5595,6 +6106,21 @@ void describe(PluginDescriptor& descriptor)
             }}}});
     descriptor.entries.push_back(EntryProvision{
         .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_adjacent_span_date_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_adjacent_span_date_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
         .key = "Meos_adjacent_span_float_0",
         .entry = std::any{PhysicalFunctionRegistry::EntryType{
             [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
@@ -5820,6 +6346,36 @@ void describe(PluginDescriptor& descriptor)
             }}}});
     descriptor.entries.push_back(EntryProvision{
         .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_adjacent_date_span_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_adjacent_date_span_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_adjacent_date_spanset_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_adjacent_date_spanset_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
         .key = "Meos_adjacent_float_span_0",
         .entry = std::any{PhysicalFunctionRegistry::EntryType{
             [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
@@ -5917,6 +6473,21 @@ void describe(PluginDescriptor& descriptor)
                 return MeosPhysicalFunction(
                     MeosKernel{&Meos_adjacent_spanset_bigint_0},
                     {DataType::Type::VARSIZED, DataType::Type::INT64},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_adjacent_spanset_date_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_adjacent_spanset_date_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                     DataType::Type::BOOLEAN,
                     false,
                     std::move(arguments.childFunctions),
@@ -6157,6 +6728,51 @@ void describe(PluginDescriptor& descriptor)
                 return MeosPhysicalFunction(
                     MeosKernel{&Meos_contained_bigint_spanset_0},
                     {DataType::Type::INT64, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_contained_date_set_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_contained_date_set_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_contained_date_span_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_contained_date_span_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_contained_date_spanset_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_contained_date_spanset_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                     DataType::Type::BOOLEAN,
                     false,
                     std::move(arguments.childFunctions),
@@ -6900,6 +7516,21 @@ void describe(PluginDescriptor& descriptor)
             }}}});
     descriptor.entries.push_back(EntryProvision{
         .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_contains_set_date_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_contains_set_date_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
         .key = "Meos_contains_set_float_0",
         .entry = std::any{PhysicalFunctionRegistry::EntryType{
             [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
@@ -7245,6 +7876,21 @@ void describe(PluginDescriptor& descriptor)
             }}}});
     descriptor.entries.push_back(EntryProvision{
         .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_contains_span_date_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_contains_span_date_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
         .key = "Meos_contains_span_float_0",
         .entry = std::any{PhysicalFunctionRegistry::EntryType{
             [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
@@ -7455,6 +8101,21 @@ void describe(PluginDescriptor& descriptor)
             }}}});
     descriptor.entries.push_back(EntryProvision{
         .registryClassName = "PhysicalFunctionRegistry",
+        .key = "Meos_contains_spanset_date_0",
+        .entry = std::any{PhysicalFunctionRegistry::EntryType{
+            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+            {
+                return MeosPhysicalFunction(
+                    MeosKernel{&Meos_contains_spanset_date_0},
+                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                    DataType::Type::BOOLEAN,
+                    false,
+                    std::move(arguments.childFunctions),
+                    std::move(arguments.inputTypes),
+                    std::move(arguments.outputType));
+            }}}});
+    descriptor.entries.push_back(EntryProvision{
+        .registryClassName = "PhysicalFunctionRegistry",
         .key = "Meos_contains_spanset_float_0",
         .entry = std::any{PhysicalFunctionRegistry::EntryType{
             [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
@@ -7536,681 +8197,6 @@ void describe(PluginDescriptor& descriptor)
             {
                 return MeosPhysicalFunction(
                     MeosKernel{&Meos_contains_spanset_span_3},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_contains_spanset_span_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_contains_spanset_span_4},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_contains_spanset_spanset_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_contains_spanset_spanset_0},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_contains_spanset_spanset_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_contains_spanset_spanset_1},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_contains_spanset_spanset_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_contains_spanset_spanset_2},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_contains_spanset_spanset_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_contains_spanset_spanset_3},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_contains_spanset_spanset_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_contains_spanset_spanset_4},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_contains_spanset_timestamptz_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_contains_spanset_timestamptz_0},
-                    {DataType::Type::VARSIZED, DataType::Type::UINT64},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_0},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_1},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_2},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_3},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_4},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_5",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_5},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_6",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_6},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_7",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_7},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_8",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_8},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_9",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_9},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_10",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_10},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_11",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_11},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_12",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_12},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_13",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_13},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_14",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_14},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_15",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_15},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_16",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_16},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_set_set_17",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_set_set_17},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_span_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_span_0},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_span_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_span_1},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_span_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_span_2},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_span_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_span_3},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_span_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_span_4},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_spanset_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_spanset_0},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_spanset_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_spanset_1},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_spanset_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_spanset_2},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_spanset_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_spanset_3},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_span_spanset_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_span_spanset_4},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_span_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_span_0},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_span_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_span_1},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_span_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_span_2},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_span_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_span_3},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_span_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_span_4},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_spanset_0",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_spanset_0},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_spanset_1",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_spanset_1},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_spanset_2",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_spanset_2},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_spanset_3",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_spanset_3},
-                    {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                    DataType::Type::BOOLEAN,
-                    false,
-                    std::move(arguments.childFunctions),
-                    std::move(arguments.inputTypes),
-                    std::move(arguments.outputType));
-            }}}});
-    descriptor.entries.push_back(EntryProvision{
-        .registryClassName = "PhysicalFunctionRegistry",
-        .key = "Meos_overlaps_spanset_spanset_4",
-        .entry = std::any{PhysicalFunctionRegistry::EntryType{
-            [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-            {
-                return MeosPhysicalFunction(
-                    MeosKernel{&Meos_overlaps_spanset_spanset_4},
                     {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                     DataType::Type::BOOLEAN,
                     false,

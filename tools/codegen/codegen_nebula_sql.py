@@ -596,6 +596,9 @@ SQL_SCALAR = {
     'boolean': ('BOOLEAN', 'bool'), 'smallint': ('INT16', 'int16_t'), 'integer': ('INT32', 'int32_t'),
     'bigint': ('INT64', 'int64_t'), 'float': ('FLOAT64', 'double'), 'double precision': ('FLOAT64', 'double'),
 }
+# The SQL types carried as their text, read and written by the text codec the catalog states for their C type
+# (typeEncodings): an interval ('20 minutes') and a date ('2000-01-01'), NebulaStream having neither
+SQL_AS_TEXT = {'interval': 'Interval', 'date': 'DateADT'}
 # The C types a number is passed as, and those a number answers in
 C_NUMBER = {'bool', 'int', 'int16_t', 'int32_t', 'uint32_t', 'int64_t', 'uint64_t', 'double', 'uint8_t'}
 # The guards of a PG wrapper returning NULL for a null pointer it receives (shape.nullableResult)
@@ -652,7 +655,7 @@ class FunctionLayer:
             return f'{sql[:-2].upper()}_ARRAY', 'VARSIZED'
         if sql in self.m.codec:
             return sql.upper(), 'VARSIZED'
-        if sql == 'text':
+        if sql == 'text' or sql in SQL_AS_TEXT:
             return 'VARSIZED', 'VARSIZED'
         if sql == 'bytea':
             return 'BYTEA', 'VARSIZED'
@@ -721,6 +724,8 @@ class FunctionLayer:
                 parser = self.t.fn(self.m.enum_parser[ctype])['name']
                 return f'{parser}(s{k}.c_str())'
             return None
+        if sql in SQL_AS_TEXT:
+            return self.text_argument(k, sql, ctype, base, f'MeosRuntime::text({a}).c_str()', pre, post)
         if sql == 'bytea' and base == 'uint8_t' and ctype.endswith('*'):
             # the WKB a reader takes, whose length SqlModel.visible folds into it (#_byte_arrays): the bytes
             # and their length fill the buffer and the length parameter
@@ -732,6 +737,31 @@ class FunctionLayer:
         if sql == 'timestamptz' and ctype == 'TimestampTz':
             return f'MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>({a}))'
         return None
+
+    def text_codec(self, sql):
+        """The reader and the writer of the text a type of SQL_AS_TEXT is carried as, and the literals the reader
+        takes after the text"""
+        enc = (self.cat.get('typeEncodings') or {}).get(SQL_AS_TEXT[sql]) or {}
+        if 'text' not in (enc.get('decoders') or {}) or 'text' not in (enc.get('encoders') or {}):
+            return None
+        aux = ''.join(f', {literal(x)}' for x in (enc.get('decoderAux') or {}).get('text') or [])
+        return enc['decoders']['text'], enc['encoders']['text'], aux
+
+    def text_argument(self, k, sql, ctype, base, source, pre, post):
+        """The C expression passing the value the text `source` states to a parameter of C type `ctype`: a pointer
+        (Interval *), freed after the call, or a value (DateADT). A text the reader refuses raises its error."""
+        got = self.text_codec(sql)
+        if got is None or base != SQL_AS_TEXT[sql]:
+            return None
+        dec, _, aux = got
+        self.t.fn(dec)
+        pre.append('    meos_errno_reset();')
+        pre.append(f'    auto t{k} = {dec}({source}{aux});')
+        pre.append(f'    MeosRuntime::raised("{dec}");')
+        if ctype.endswith('*'):
+            pre.append(f'    if (t{k} == nullptr)\n' + no_value('@NONE@'))
+            post.append(f'    std::free(t{k});')
+        return f't{k}'
 
     def array_argument(self, k, sql, p, pre):
         """The C array of the values an array argument k carries, as #_array_arg passes MEOS the array of
@@ -819,6 +849,11 @@ class FunctionLayer:
         contiguous C values MEOS answers (TimestampTz *), each carried as its C value, or its texts (text **),
         each carried as the string the writer of the element gives it, as JMEOS's #_setret_column reads them"""
         rc = f['returnType']['canonical']
+        # cluster ids (geo_cluster_dbscan answers uint32_t *) are the integers of the same bytes: a noise point,
+        # UINT32_MAX, is -1
+        if el['byValue'] and self.cj._single_pointer(rc) and self.cj._base(rc) == 'uint32_t' \
+                and self.cj._base(el['cType']) in ('int', 'int32', 'int32_t'):
+            return [f'    return MeosRuntime::structs(r, static_cast<int>({length}), sizeof({el["cType"]}));']
         if self.cj._base(rc) != self.cj._base(el['cType']):
             return None
         if el['byValue'] and self.cj._single_pointer(rc):
@@ -899,6 +934,20 @@ class FunctionLayer:
                 return ['    if (r == nullptr)\n' + no_value(ABSENT), '    size_t size = 0;',
                         '    char* w = text_out(r, &size);', '    std::free(r);', '    return MeosRuntime::string(w);'], none
             return None
+        if sql in SQL_AS_TEXT:
+            got = self.text_codec(sql)
+            base = self.cj._base(f['returnType']['canonical'])
+            if got is None or base != SQL_AS_TEXT[sql] or rc.endswith('**'):
+                return None
+            # the length a writer answers beside its string is not needed, the string being terminated
+            fn = self.t.fn(got[1])
+            sized = any(c_spelling(q['canonical']) == 'size_t*' for q in fn['params'])
+            call = f'{fn["name"]}(r, &size)' if sized else f'{fn["name"]}(r)'
+            size = ['    size_t size = 0;'] if sized else []
+            if rc.endswith('*'):
+                return ['    if (r == nullptr)\n' + no_value(ABSENT), *size, f'    char* w = {call};', '    std::free(r);',
+                        '    return MeosRuntime::string(w);'], none
+            return [*size, f'    return MeosRuntime::string({call});'], none
         if sql == 'timestamptz' and rc == 'TimestampTz':
             return ['    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));'], \
                 'MeosRuntime::number<uint64_t>(out, uint64_t{})'
@@ -947,6 +996,9 @@ class FunctionLayer:
             if ctype in self.m.enum_parser:
                 return f'{self.t.fn(self.m.enum_parser[ctype])["name"]}({literal})'
             return None
+        if sql in SQL_AS_TEXT:
+            base = ctype.replace('const ', '').replace('struct ', '').rstrip('*').strip()
+            return self.text_argument(k, sql, ctype, base, literal, pre, post)
         if sql in SQL_SCALAR and ctype in C_NUMBER:
             return f'static_cast<{ctype}>({literal.rstrip("L")})'
         return None
