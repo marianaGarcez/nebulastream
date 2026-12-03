@@ -1,0 +1,238 @@
+# name: function/meos/MeosPlayground.test
+# description: A playground of MEOS trajectory queries over the generated functions. Two vehicles report GPS points
+#              (x y, ms since the Unix epoch; 946684800000 = 2000-01-01 00:00:00 UTC), out of order. Vehicle 1 drives
+#              (0 0) -> (5 3) -> (10 0) in 10 s; vehicle 2 drives (0 0) -> (0 4) in 4 s. A point of interest sits at (5 2).
+#              Edit or add queries freely; every function and signature is listed in tools/codegen/meos-functions.txt.
+# groups: [Function, Meos, Aggregation, WindowOperators]
+
+CREATE LOGICAL SOURCE gps(vehicle UINT64 NOT NULL, pt VARSIZED NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR gps TYPE File;
+ATTACH INLINE
+1,POINT(10 0),946684810000
+1,POINT(0 0),946684800000
+2,POINT(0 0),946684800000
+1,POINT(5 3),946684805000
+2,POINT(0 4),946684804000
+
+# 1. Per-row: each GPS point as a temporal point instant
+SELECT vehicle, asText(tgeompoint(geometryFromText(pt), ts)) AS inst FROM gps INTO File();
+----
+1,POINT(0 0)@2000-01-01 00:00:00+00
+1,POINT(10 0)@2000-01-01 00:00:10+00
+1,POINT(5 3)@2000-01-01 00:00:05+00
+2,POINT(0 0)@2000-01-01 00:00:00+00
+2,POINT(0 4)@2000-01-01 00:00:04+00
+
+# 2. Per-row filter: points within 1.5 of the point of interest
+SELECT vehicle, ts FROM gps WHERE eDwithin(tgeompoint(geometryFromText(pt), ts), geometryFromText(VARSIZED('POINT(5 2)')), FLOAT64(1.5)) INTO File();
+----
+1,946684805000
+
+# 3. The trip of each vehicle (a TGEOMPOINT sequence built by the appendInstantAgg aggregate)
+SELECT asText(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS trip FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(5 3)@2000-01-01 00:00:05+00, POINT(10 0)@2000-01-01 00:00:10+00]
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(0 4)@2000-01-01 00:00:04+00]
+
+# 4. Number of instants, start and end time per trip
+SELECT vehicle, numInstants(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS n, startTimestamp(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS t0, endTimestamp(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS t1 FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,3,946684800000,946684810000
+2,2,946684800000,946684804000
+
+# 5. The path driven, as a geometry
+SELECT asText(trajectory(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS path FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+LINESTRING(0 0,5 3,10 0)
+LINESTRING(0 0,0 4)
+
+# 6. Speed over time (a TFLOAT, units per second)
+SELECT asText(speed(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS speed FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+Interp=Step;[1.16619037896906@2000-01-01 00:00:00+00, 1.16619037896906@2000-01-01 00:00:10+00]
+Interp=Step;[1@2000-01-01 00:00:00+00, 1@2000-01-01 00:00:04+00]
+
+# 7. How close each trip came to the point of interest, and whether it came within 1.5
+SELECT vehicle, nearestApproachDistance(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), geometryFromText(VARSIZED('POINT(5 2)'))) AS nad, eDwithin(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), geometryFromText(VARSIZED('POINT(5 2)')), FLOAT64(1.5)) AS near FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,0.857493,true
+2,5.000000,false
+
+# 8. Where each vehicle was at 2 s
+SELECT asText(valueAtTimestamp(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), UINT64(946684802000))) AS at2s FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+POINT(2 1.2)
+POINT(0 2)
+
+# 9. Time-weighted centroid of each trip
+SELECT asText(twCentroid(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS centroid FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+POINT(5 1.5)
+POINT(0 2)
+
+# 10. Spatiotemporal bounding box of all points (the extent aggregate)
+SELECT asText(extent(tgeompoint(geometryFromText(pt), ts))) AS box FROM gps WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+STBOX XT(((0 0),(10 4)),[2000-01-01 00:00:00+00, 2000-01-01 00:00:10+00])
+
+# ---------------------------------------------------------------------------------------------------------------------
+# More trip functions. TRIP below is appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), the trip of one vehicle.
+# ---------------------------------------------------------------------------------------------------------------------
+
+# 11. When each vehicle was within 1.5 of the point of interest (tDwithin gives a TBOOL over time; whenTrue its times)
+SELECT asText(whenTrue(tDwithin(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), geometryFromText(VARSIZED('POINT(5 2)')), FLOAT64(1.5)))) AS near FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{(2000-01-01 00:00:03.503477+00, 2000-01-01 00:00:06.496522+00]}
+NULL
+
+# 12. Inside the square (4 2)-(6 4) over time: a TBOOL
+SELECT asText(tIntersects(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), geometryFromText(VARSIZED('POLYGON((4 2, 6 2, 6 4, 4 4, 4 2))')))) AS inside FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{[f@2000-01-01 00:00:00+00, t@2000-01-01 00:00:04+00, t@2000-01-01 00:00:06+00], (f@2000-01-01 00:00:06+00, f@2000-01-01 00:00:10+00]}
+{[f@2000-01-01 00:00:00+00, f@2000-01-01 00:00:04+00]}
+
+# 13. Speed statistics: maximum and time-weighted average
+SELECT vehicle, maxValue(speed(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS vmax, twAvg(speed(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS vavg FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,1.16619,1.16619
+2,1.000000,1.000000
+
+# 14. The x coordinate over time (a TFLOAT)
+SELECT asText(getX(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS x FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[0@2000-01-01 00:00:00+00, 10@2000-01-01 00:00:10+00]
+[0@2000-01-01 00:00:00+00, 0@2000-01-01 00:00:04+00]
+
+# 15. Heading over time, in radians clockwise from north
+SELECT asText(azimuth(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS heading FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+Interp=Step;{[1.030376826524312@2000-01-01 00:00:00+00, 2.111215827065481@2000-01-01 00:00:05+00, 2.111215827065481@2000-01-01 00:00:10+00]}
+Interp=Step;{[0@2000-01-01 00:00:00+00, 0@2000-01-01 00:00:04+00]}
+
+# 16. The trip restricted to the period 2 s - 6 s
+SELECT asText(atTime(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), tstzspanFromText(VARSIZED('[2000-01-01 00:00:02+00, 2000-01-01 00:00:06+00]')))) AS part FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[POINT(2 1.2)@2000-01-01 00:00:02+00, POINT(5 3)@2000-01-01 00:00:05+00, POINT(6 2.4)@2000-01-01 00:00:06+00]
+[POINT(0 2)@2000-01-01 00:00:02+00, POINT(0 4)@2000-01-01 00:00:04+00]
+
+# 17. The trip restricted to the box (0 0)-(4 4)
+SELECT asText(atStbox(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), stboxFromText(VARSIZED('STBOX X((0 0),(4 4))')))) AS part FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{[POINT(0 0)@2000-01-01 00:00:00+00, POINT(4 2.4)@2000-01-01 00:00:04+00]}
+{[POINT(0 0)@2000-01-01 00:00:00+00, POINT(0 4)@2000-01-01 00:00:04+00]}
+
+# 18. Where and when each vehicle was closest to the point of interest
+SELECT asText(nearestApproachInstant(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), geometryFromText(VARSIZED('POINT(5 2)')))) AS closest FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+POINT(4.558823 2.7352938)@2000-01-01 00:00:04.558823+00
+POINT(0 2)@2000-01-01 00:00:02+00
+
+# 19. The shortest line between each trip and the point of interest
+SELECT asText(shortestLine(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), geometryFromText(VARSIZED('POINT(5 2)')))) AS line FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+LINESTRING(4.558823529411764 2.735294117647059,5 2)
+LINESTRING(0 2,5 2)
+
+# 20. The convex hull of each trip
+SELECT asText(convexHull(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS hull FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+POLYGON((0 0,5 3,10 0,0 0))
+LINESTRING(0 0,0 4)
+
+# 21. The time span of each trip
+SELECT asText(timeSpan(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)))) AS period FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[2000-01-01 00:00:00+00, 2000-01-01 00:00:10+00]
+[2000-01-01 00:00:00+00, 2000-01-01 00:00:04+00]
+
+# 22. Shape facts: number of sequences, whether the path never crosses itself, SRID
+SELECT vehicle, numSequences(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS seqs, isSimple(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS simple, SRID(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS srid FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,1,true,0
+2,1,true,0
+
+# 23. The trip with an SRID set, as Extended WKT
+SELECT asEWKT(setSRID(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), INT32(3857))) AS ewkt FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+SRID=3857;[POINT(0 0)@2000-01-01 00:00:00+00, POINT(5 3)@2000-01-01 00:00:05+00, POINT(10 0)@2000-01-01 00:00:10+00]
+SRID=3857;[POINT(0 0)@2000-01-01 00:00:00+00, POINT(0 4)@2000-01-01 00:00:04+00]
+
+# ---------------------------------------------------------------------------------------------------------------------
+# More aggregates
+# ---------------------------------------------------------------------------------------------------------------------
+
+# 24. How many vehicles were moving over time (tCount: a TINT)
+SELECT asText(tCount(tgeompoint(geometryFromText(pt), ts))) AS moving FROM gps WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{2@2000-01-01 00:00:00+00, 1@2000-01-01 00:00:04+00, 1@2000-01-01 00:00:05+00, 1@2000-01-01 00:00:10+00}
+
+# 25. The centroid of all vehicles over time (tCentroid)
+SELECT asText(tCentroid(tgeompoint(geometryFromText(pt), ts))) AS centroid FROM gps WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{POINT(0 0)@2000-01-01 00:00:00+00, POINT(0 4)@2000-01-01 00:00:04+00, POINT(5 3)@2000-01-01 00:00:05+00, POINT(10 0)@2000-01-01 00:00:10+00}
+
+# 26. mergeAgg: merges the instants of each vehicle into one temporal point
+SELECT asText(mergeAgg(tgeompoint(geometryFromText(pt), ts))) AS merged FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{POINT(0 0)@2000-01-01 00:00:00+00, POINT(5 3)@2000-01-01 00:00:05+00, POINT(10 0)@2000-01-01 00:00:10+00}
+{POINT(0 0)@2000-01-01 00:00:00+00, POINT(0 4)@2000-01-01 00:00:04+00}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Temporal floats: a temperature sensor on each vehicle
+# ---------------------------------------------------------------------------------------------------------------------
+
+CREATE LOGICAL SOURCE sensor(vehicle UINT64 NOT NULL, temp FLOAT64 NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR sensor TYPE File;
+ATTACH INLINE
+1,20.0,946684800000
+1,24.0,946684805000
+1,22.0,946684810000
+2,30.0,946684800000
+2,26.0,946684804000
+
+# 27. Each reading as a temporal float instant
+SELECT vehicle, asText(tfloat(temp, ts)) AS reading FROM sensor INTO File();
+----
+1,20@2000-01-01 00:00:00+00
+1,22@2000-01-01 00:00:10+00
+1,24@2000-01-01 00:00:05+00
+2,26@2000-01-01 00:00:04+00
+2,30@2000-01-01 00:00:00+00
+
+# 28. The temperature series of each vehicle and its statistics; the integral is in degree x microseconds (MEOS time unit):
+#     vehicle 1 averages 22.5 over 10 s = 225 degree-seconds
+SELECT asText(appendInstantAgg(tfloat(temp, ts))) AS series FROM sensor GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[20@2000-01-01 00:00:00+00, 24@2000-01-01 00:00:05+00, 22@2000-01-01 00:00:10+00]
+[30@2000-01-01 00:00:00+00, 26@2000-01-01 00:00:04+00]
+
+SELECT vehicle, minValue(appendInstantAgg(tfloat(temp, ts))) AS tmin, maxValue(appendInstantAgg(tfloat(temp, ts))) AS tmax, twAvg(appendInstantAgg(tfloat(temp, ts))) AS tavg, integral(appendInstantAgg(tfloat(temp, ts))) AS area FROM sensor GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,20.000000,24.000000,22.500000,225000000.000000
+2,26.000000,30.000000,28.000000,112000000.000000
+
+# 29. When the temperature peaked (atMax) and the rate of change per second (derivative). MEOS at this commit computes the
+#     derivative as the distance between values over time (as speed), so it is never negative: vehicle 1 warms 0.8/s,
+#     then cools 0.4/s; vehicle 2 cools 1/s
+SELECT asText(atMax(appendInstantAgg(tfloat(temp, ts)))) AS peak FROM sensor GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{[24@2000-01-01 00:00:05+00]}
+{[30@2000-01-01 00:00:00+00]}
+
+SELECT asText(derivative(appendInstantAgg(tfloat(temp, ts)))) AS rate FROM sensor GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+Interp=Step;[0.8@2000-01-01 00:00:00+00, 0.4@2000-01-01 00:00:05+00, 0.4@2000-01-01 00:00:10+00]
+Interp=Step;[1@2000-01-01 00:00:00+00, 1@2000-01-01 00:00:04+00]
+
+# 30. Temporal aggregates over all vehicles: average, maximum and sum of the readings over time
+SELECT asText(tAvg(tfloat(temp, ts))) AS tempAvg FROM sensor WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{25@2000-01-01 00:00:00+00, 26@2000-01-01 00:00:04+00, 24@2000-01-01 00:00:05+00, 22@2000-01-01 00:00:10+00}
+
+SELECT asText(tMaxAgg(tfloat(temp, ts))) AS tempMax FROM sensor WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{30@2000-01-01 00:00:00+00, 26@2000-01-01 00:00:04+00, 24@2000-01-01 00:00:05+00, 22@2000-01-01 00:00:10+00}
+
+SELECT asText(tSum(tfloat(temp, ts))) AS tempSum FROM sensor WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{50@2000-01-01 00:00:00+00, 26@2000-01-01 00:00:04+00, 24@2000-01-01 00:00:05+00, 22@2000-01-01 00:00:10+00}

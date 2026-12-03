@@ -1,0 +1,65 @@
+# name: function/meos/MeosGeneratedFunctions.test
+# description: MEOS functions generated from the MEOS catalog (tools/codegen/codegen_nebula_sql.py) over the MEOS types,
+#              each the nominal STRUCT {meos: VARSIZED} of its value. The trip below moves along the x axis from (0 0) to
+#              (10 0) in 10 seconds, so the expected answers can be checked by hand.
+# groups: [Function, Meos]
+
+CREATE LOGICAL SOURCE single(id UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR single TYPE File;
+ATTACH INLINE
+1
+
+# A temporal point read from its text and written back
+SELECT asText(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]'))) AS trip FROM single INTO File();
+----
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]
+
+# Number of instants
+SELECT numInstants(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]'))) AS n FROM single INTO File();
+----
+2
+
+# Spatial predicates against a geometry: the trip crosses the square around (5 0), never reaches the one around (5 5)
+SELECT eIntersects(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]')), geometryFromText(VARSIZED('POLYGON((4 -1, 6 -1, 6 1, 4 1, 4 -1))'))) AS crosses, eIntersects(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]')), geometryFromText(VARSIZED('POLYGON((4 4, 6 4, 6 6, 4 6, 4 4))'))) AS misses FROM single INTO File();
+----
+true,false
+
+# Distances to the point (5 3): the trip comes within 3 of it
+SELECT nearestApproachDistance(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]')), geometryFromText(VARSIZED('POINT(5 3)'))) AS nad FROM single INTO File();
+----
+3.000000
+
+SELECT eDwithin(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]')), geometryFromText(VARSIZED('POINT(5 3)')), FLOAT64(3.5)) AS near, eDwithin(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]')), geometryFromText(VARSIZED('POINT(5 3)')), FLOAT64(2.0)) AS far FROM single INTO File();
+----
+true,false
+
+# The trajectory of the trip as a geometry
+SELECT asText(trajectory(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]')))) AS path FROM single INTO File();
+----
+LINESTRING(0 0,10 0)
+
+# A timestamptz answer is NebulaStream's timestamp, milliseconds from the Unix epoch
+SELECT startTimestamp(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]'))) AS start FROM single INTO File();
+----
+946684800000
+
+# A temporal point instant built from a point and a timestamp (MEOS tpointinst_make)
+SELECT asText(tgeompoint(geometryFromText(VARSIZED('POINT(1 2)')), UINT64(946684800000))) AS inst FROM single INTO File();
+----
+POINT(1 2)@2000-01-01 00:00:00+00
+
+# A MEOS type whose name is also a MEOS function is called as the function: stbox(geometry) is MEOS's geo_to_stbox
+SELECT nearestApproachDistance(tgeompointFromText(VARSIZED('[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]')), stbox(geometryFromText(VARSIZED('POINT(5 3)')))) AS nad FROM single INTO File();
+----
+3.000000
+
+# A MEOS type cannot be built from arbitrary bytes: its STRUCT {meos: VARSIZED} is opaque. TBOOL is also a MEOS function
+# (a cast), so the name reaches the function, which takes no text and is refused at type inference
+SELECT TBOOL(VARSIZED('not a MEOS value')) AS forged FROM single INTO File();
+----
+ERROR 9000
+
+# A MEOS type that is no function's name (JSONB) reaches the STRUCT constructor, which refuses to wrap arbitrary bytes
+SELECT JSONB(VARSIZED('not a MEOS value')) AS forged FROM single INTO File();
+----
+ERROR 2006
