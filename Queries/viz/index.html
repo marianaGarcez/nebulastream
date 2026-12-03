@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGMOD demo: NebulaStream + MEOS on Leo's data types</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font: 13px/1.4 system-ui, sans-serif; }
+  #map { position: absolute; inset: 0 340px 0 0; }
+  #panel { position: absolute; top: 0; right: 0; bottom: 0; width: 340px; overflow-y: auto;
+           padding: 12px 14px; box-sizing: border-box; background: #fafafa; border-left: 1px solid #ddd; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  .sub { color: #666; margin-bottom: 10px; }
+  .q { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-top: 1px solid #eee; }
+  .q input { margin-top: 3px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; margin-top: 4px; }
+  .name { font-weight: 600; }
+  .meta { color: #666; font-size: 12px; }
+  .count { margin-left: auto; color: #333; font-variant-numeric: tabular-nums; }
+  #time { font-variant-numeric: tabular-nums; font-weight: 600; }
+  #controls { margin: 10px 0; display: flex; gap: 6px; align-items: center; }
+  #slider { width: 100%; }
+  #q1 { font-size: 12px; border-collapse: collapse; width: 100%; }
+  #q1 td { padding: 1px 4px; border-bottom: 1px solid #eee; font-variant-numeric: tabular-nums; }
+  .err { color: #b00; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h1>SNCB trains: SIGMOD '25 demo</h1>
+  <div class="sub">Query results from <code>Output/*.json</code>, written by <code>Queries/deploy.sh</code>
+    on <code>sigmod-demo-poc</code> (Leo's TemporalPoint / SpatioTemporalBox / Polygon + generated MEOS).</div>
+  <div id="controls">
+    <button id="play">▶ Play</button>
+    <select id="speed"><option value="30">30×</option><option value="120" selected>120×</option><option value="600">600×</option></select>
+    <span id="time">–</span>
+  </div>
+  <input id="slider" type="range" min="0" max="1" value="0">
+  <label class="meta"><input id="trail" type="checkbox" checked> show everything up to the current time</label>
+  <div id="queries"></div>
+  <h1 style="margin-top:14px">Q1: average speed of alerting trains in the area</h1>
+  <table id="q1"></table>
+  <div id="errors"></div>
+</div>
+<script>
+// Each query's output: an NES File sink in JSON format, whose first line is a CSV schema header,
+// then one JSON object per line with upper-cased field names.
+const QUERIES = [
+  { id: 'q2', file: 'q2_noise_monitoring.json',    color: '#9e9e9e', name: 'Q2 Noise monitoring', meta: 'every position, noise level = speed × 2', radius: 3, base: true },
+  { id: 'q3', file: 'q3_dynamic_speed_limit.json', color: '#f9a825', name: 'Q3 Dynamic speed limit', meta: 'eDwithin(point, high-risk zone) joined with the zone stream' },
+  { id: 'q4', file: 'q4_weather_speed_zones.json', color: '#00897b', name: 'Q4 Weather speed zones', meta: 'eDwithin(point, weather zone) + bad weather, limit 15 km/h', positionsFrom: 'q2' },
+  { id: 'q5', file: 'q5_battery_monitoring.json',  color: '#ef6c00', name: 'Q5 Battery monitoring', meta: 'low battery within 3 of a workshop (nearestApproachDistance)' },
+  { id: 'q6', file: 'q6_heavy_passenger_load.json',color: '#1e88e5', name: 'Q6 Heavy passenger load', meta: 'passenger estimate > 3.15 inside the area' },
+  { id: 'q7', file: 'q7_unscheduled_stops.json',   color: '#e53935', name: 'Q7 Unscheduled stops', meta: 'speed < 0.002 outside both workshops', radius: 8 },
+  { id: 'q8', file: 'q8_monitoring_brakes.json',   color: '#8e24aa', name: 'Q8 Monitoring brakes', meta: 'pressure out of range, joined with the pressure stream' },
+];
+const ZONES = [
+  { name: 'Operational area (Q1, Q2, Q6, Q8)', box: [3.0, 4.0, 50.8, 51.4], color: '#555', dash: '6 6' },
+  { name: 'Antwerp workshop (Q5, Q7)', box: [4.43, 4.45, 51.21, 51.24], color: '#ef6c00' },
+  { name: 'Charleroi workshop (Q7)', box: [4.52, 4.55, 50.41, 50.43], color: '#ef6c00' },
+  { name: 'High-risk / weather zone (Q3, Q4)', box: [3.15, 3.30, 51.15, 51.25], color: '#f9a825' },
+];
+
+const map = L.map('map').setView([51.0, 3.9], 9);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+for (const z of ZONES) {
+  const [x0, x1, y0, y1] = z.box;
+  L.rectangle([[y0, x0], [y1, x1]], { color: z.color, weight: 2, fill: false, dashArray: z.dash }).bindTooltip(z.name).addTo(map);
+}
+
+async function load(file) {
+  const response = await fetch(`../../Output/${file}`, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+  const lines = (await response.text()).split('\n').slice(1).filter(l => l.trim());
+  return lines.map(l => Object.fromEntries(Object.entries(JSON.parse(l)).map(([k, v]) => [k.toLowerCase(), v])));
+}
+
+const state = { rows: {}, layers: {}, times: [], t: 0, playing: false };
+
+function render() {
+  const t = state.times[state.t];
+  document.getElementById('time').textContent = t ? `ts ${t}` : '–';
+  const trail = document.getElementById('trail').checked;
+  for (const q of QUERIES) {
+    const layer = state.layers[q.id];
+    if (!layer) continue;
+    layer.clearLayers();
+    if (!document.getElementById(`cb-${q.id}`).checked) continue;
+    // The latest row per train up to t, or every row up to t
+    const rows = (state.rows[q.id] || []).filter(r => r.ts <= t);
+    const shown = trail ? rows : Object.values(Object.fromEntries(rows.map(r => [r.deviceid, r])));
+    for (const r of shown) {
+      if (r.gps_lat === undefined) continue;
+      const fresh = t - r.ts < 60;
+      L.circleMarker([r.gps_lat, r.gps_lon], {
+        radius: (q.radius || 5) + (fresh && !q.base ? 2 : 0), color: q.color, weight: q.base ? 0 : 1,
+        fillColor: q.color, fillOpacity: q.base ? 0.35 : (fresh ? 0.95 : 0.5) })
+        .bindTooltip(`<b>${q.name}</b><br>` + Object.entries(r).map(([k, v]) => `${k}: ${v}`).join('<br>'))
+        .addTo(layer);
+    }
+  }
+}
+
+async function main() {
+  const box = document.getElementById('queries');
+  const errors = document.getElementById('errors');
+  for (const q of QUERIES) {
+    try { state.rows[q.id] = await load(q.file); }
+    catch (e) { errors.innerHTML += `<div class="err">${e.message}: run Queries/deploy.sh first</div>`; state.rows[q.id] = []; }
+    state.layers[q.id] = L.layerGroup().addTo(map);
+    box.insertAdjacentHTML('beforeend', `<label class="q"><input type="checkbox" id="cb-${q.id}" checked>
+      <span class="dot" style="background:${q.color}"></span>
+      <span><span class="name">${q.name}</span><br><span class="meta">${q.meta}</span></span>
+      <span class="count">${state.rows[q.id].length}</span></label>`);
+    document.getElementById(`cb-${q.id}`).addEventListener('change', render);
+  }
+  // Q4 carries no position: take each train's position at that time from Q2, which has every row
+  const positions = new Map(state.rows.q2.map(r => [`${r.deviceid}@${r.ts}`, r]));
+  for (const r of state.rows.q4) {
+    const p = positions.get(`${r.deviceid}@${r.ts}`);
+    if (p) { r.gps_lat = p.gps_lat; r.gps_lon = p.gps_lon; }
+  }
+  try {
+    const q1 = await load('q1_alert_filtering.json');
+    document.getElementById('q1').innerHTML = '<tr><td>window start</td><td>end</td><td>avg speed</td></tr>' +
+      q1.map(r => `<tr><td>${r.start}</td><td>${r.end}</td><td>${r.avg_speed.toFixed(4)}</td></tr>`).join('');
+  } catch (e) { errors.innerHTML += `<div class="err">${e.message}</div>`; }
+
+  state.times = [...new Set(Object.values(state.rows).flat().map(r => r.ts).filter(Boolean))].sort((a, b) => a - b);
+  const slider = document.getElementById('slider');
+  slider.max = Math.max(0, state.times.length - 1);
+  state.t = state.times.length - 1;
+  slider.value = state.t;
+  slider.addEventListener('input', () => { state.t = +slider.value; render(); });
+  document.getElementById('trail').addEventListener('change', render);
+
+  let last = 0;
+  const play = document.getElementById('play');
+  play.addEventListener('click', () => {
+    state.playing = !state.playing;
+    play.textContent = state.playing ? '❚❚ Pause' : '▶ Play';
+    if (state.playing && state.t >= state.times.length - 1) state.t = 0;
+    last = performance.now();
+  });
+  // Playback advances event time at the chosen multiple of real time (ts counts seconds)
+  function tick(now) {
+    if (state.playing && state.times.length) {
+      const target = state.times[state.t] + (now - last) / 1000 * +document.getElementById('speed').value;
+      if (target >= state.times[Math.min(state.t + 1, state.times.length - 1)]) {
+        while (state.t < state.times.length - 1 && state.times[state.t + 1] <= target) state.t++;
+        last = now; slider.value = state.t; render();
+        if (state.t >= state.times.length - 1) play.click();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  render();
+}
+main();
+</script>
+</body>
+</html>
