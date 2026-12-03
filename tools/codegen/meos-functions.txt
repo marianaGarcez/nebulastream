@@ -9604,4 +9604,7 @@ clusterDBSCANAgg
 stayLocationsAgg
 
 # Hand-written functions (nes-plugins/MEOS/Runtime/MeosCustomFunctions.cpp)
+tgeompoint(TemporalPoint) -> TGEOMPOINT
 tgeompoint(TemporalPointSequence) -> TGEOMPOINT
+geometry(Polygon) -> GEOMETRY
+stbox(SpatioTemporalBox) -> STBOX

@@ -12,10 +12,14 @@
     limitations under the License.
 */
 
-/// The MEOS functions written by hand, over types the MEOS catalog does not know: the bridge from Leo's native
-/// trajectory, TemporalPointSequence {sequence: VECTOR<TemporalPoint>} (the TEMPORAL_SEQUENCE aggregate answers one), to
-/// a MEOS TGEOMPOINT, as one more signature of the generated tgeompoint, so that every MEOS function takes it:
-/// speed(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))). Their kernels are in
+/// The MEOS functions written by hand, over types the MEOS catalog does not know: the bridge from Leo's native types to
+/// a MEOS TGEOMPOINT, as more signatures of the generated tgeompoint, so that every MEOS function takes them: a
+/// TemporalPoint {lon, lat, ts} as an instant, eDwithin(tgeompoint(TemporalPoint(lon, lat, ts)), ...), and a trajectory,
+/// TemporalPointSequence {sequence: VECTOR<TemporalPoint>} (the TEMPORAL_SEQUENCE aggregate answers one), as a sequence,
+/// speed(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))). The points are longitude and latitude, SRID 4326,
+/// as Leo's MEOS wrapper makes them (MEOS::Meos::TemporalInstant). Leo's Polygon {vertices: VECTOR<Point>} and
+/// SpatioTemporalBox {xmin, xmax, ymin, ymax, tsmin, tsmax} are bridged the same way, to a MEOS GEOMETRY and STBOX:
+/// eDwithin(tgeompoint(TemporalPoint(...)), geometry(polygon), d), nearestApproachDistance(..., stbox(box)). Their kernels are in
 /// Runtime/MeosCustomFunctionKernels.cpp.
 
 #include <array>
@@ -28,15 +32,27 @@ namespace NES
 
 namespace
 {
+constexpr std::array<std::string_view, 1> pointArguments{"TemporalPoint"};
 constexpr std::array<std::string_view, 1> sequenceArguments{"TemporalPointSequence"};
 
+constexpr std::array<std::string_view, 1> polygonArguments{"Polygon"};
+constexpr std::array<std::string_view, 1> boxArguments{"SpatioTemporalBox"};
+
+constexpr std::array geometryOverloads{MeosOverload{polygonArguments, "GEOMETRY", "MeosCustom_geometry_Polygon", true}};
+constexpr std::array stboxOverloads{MeosOverload{boxArguments, "STBOX", "MeosCustom_stbox_SpatioTemporalBox", false}};
+
 constexpr std::array tgeompointOverloads{
+    MeosOverload{pointArguments, "TGEOMPOINT", "MeosCustom_tgeompoint_TemporalPoint", false},
     MeosOverload{sequenceArguments, "TGEOMPOINT", "MeosCustom_tgeompoint_TemporalPointSequence", true}};
 }
 
 std::span<const MeosFunction> meosCustomFunctions()
 {
-    static constexpr std::array functions{MeosFunction{"tgeompoint", tgeompointOverloads}};
+    /// In the order of their SQL names, as the generated table is
+    static constexpr std::array functions{
+        MeosFunction{"geometry", geometryOverloads},
+        MeosFunction{"stbox", stboxOverloads},
+        MeosFunction{"tgeompoint", tgeompointOverloads}};
     return functions;
 }
 

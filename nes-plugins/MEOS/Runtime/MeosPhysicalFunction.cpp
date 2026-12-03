@@ -14,6 +14,7 @@
 
 #include <Functions/MeosPhysicalFunction.hpp>
 
+#include <algorithm>
 #include <bit>
 #include <cstddef>
 #include <cstdint>
@@ -103,6 +104,13 @@ bool isVectorStructType(const DataType& type)
     return type.type == DataType::Type::STRUCT and type.fields.size() == 1 and type.fields[0].second.type == DataType::Type::VECTOR;
 }
 
+/// Whether the type is a STRUCT whose fields are all numbers, as Leo's TemporalPoint is
+bool isFixedStructType(const DataType& type)
+{
+    return type.type == DataType::Type::STRUCT and not type.fields.empty()
+        and std::ranges::all_of(type.fields, [](const auto& field) { return field.second.isNumeric(); });
+}
+
 /// Whether the kernel answered no value
 bool answeredAbsent(const int8_t* answer)
 {
@@ -184,6 +192,16 @@ VarVal MeosPhysicalFunction::execute(const Record& record, ArenaRef& arena) cons
                 const auto elements = values[i].getRawValueAs<StructData>().at(size_t{0}).getRawValueAs<VectorData>();
                 const nautilus::val<uint64_t> elementSize = inputTypes[i].fields[0].second.elementType->getSizeInBytesWithoutNull();
                 nautilus::invoke(nameArgument, slot, elements.getNumElements() * elementSize, elements.getRawPtr());
+                pointers.emplace_back(slot);
+                continue;
+            }
+            if (isFixedStructType(inputTypes[i]))
+            {
+                /// A STRUCT of fixed-size fields that is no MEOS type (Leo's TemporalPoint {lon, lat, ts}): the kernel takes
+                /// its bytes, laid inline one field after the other
+                const auto fields = values[i].getRawValueAs<StructData>();
+                const nautilus::val<uint64_t> size = inputTypes[i].getSizeInBytesWithoutNull();
+                nautilus::invoke(nameArgument, slot, size, fields.getRawPtr());
                 pointers.emplace_back(slot);
                 continue;
             }

@@ -24,7 +24,7 @@ SELECT asText(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS tri
 
 # Any MEOS function takes it: its number of instants, its nearest approach to the point (5 2), whether it passes within
 # 1.5 of it
-SELECT vehicle, numInstants(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS n, nearestApproachDistance(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts))), geometryFromText(VARSIZED('POINT(5 2)'))) AS nad, eDwithin(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts))), geometryFromText(VARSIZED('POINT(5 2)')), FLOAT64(1.5)) AS near FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+SELECT vehicle, numInstants(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS n, nearestApproachDistance(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts))), geometryFromText(VARSIZED('SRID=4326;POINT(5 2)'))) AS nad, eDwithin(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts))), geometryFromText(VARSIZED('SRID=4326;POINT(5 2)')), FLOAT64(1.5)) AS near FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
 ----
 1,3,0.857493,true
 2,2,5.000000,false
