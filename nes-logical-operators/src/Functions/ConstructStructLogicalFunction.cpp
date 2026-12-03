@@ -71,6 +71,18 @@ LogicalFunction ConstructStructLogicalFunction::withInferredDataType(const Schem
         throw DifferentFieldTypeExpected(
             "Struct constructor for '{}' expects {} arguments, got {}", structType.structName, structType.fields.size(), newChildren.size());
     }
+    /// A STRUCT whose only field is VARSIZED wraps bytes the engine cannot check: an opaque plugin value, such as a MEOS
+    /// type (STRUCT {meos: VARSIZED}, the memory image of the value). Building one from an arbitrary VARSIZED would let
+    /// a query hand the plugin bytes it never wrote as if they were a value, so such a type is only built by its
+    /// plugin's functions (e.g. tgeompointFromText), never field by field.
+    /// TODO: replace this structural rule by an explicit 'opaque' flag on the type once agreed with the
+    /// extensible-data-types design (open question for Leo).
+    if (structType.fields.size() == 1 && structType.fields[0].second.type == DataType::Type::VARSIZED)
+    {
+        throw DifferentFieldTypeExpected(
+            "'{}' wraps opaque bytes and cannot be constructed from a VARSIZED value; use one of its plugin's functions",
+            structType.structName);
+    }
     /// Each child must produce the field's declared type (ignoring nullability — a
     /// non-null source feeding a nullable field is fine; a null source feeding a
     /// non-null field is caught later when the value is materialised).

@@ -82,6 +82,7 @@
 #include <fmt/ranges.h>
 #include <CommonParserFunctions.hpp>
 #include <ErrorHandling.hpp>
+#include <LogicalFunctionRegistry.hpp>
 #include <ParserUtil.hpp>
 
 namespace NES::Parsers
@@ -1396,7 +1397,17 @@ void AntlrSQLQueryPlanCreator::exitFunctionCall(AntlrSQLParser::FunctionCallCont
             ///   STRUCT target           -> ConstructStruct over N field expressions in functionBuilder
             ///   non-STRUCT, literal arg -> ConstantValueLogicalFunction (literal in constantBuilder)
             ///   non-STRUCT, expr arg    -> CastToTypeLogicalFunction (expression in functionBuilder)
-            if (const auto dataType = DataTypeProvider::tryProvideDataType(funcName); dataType.has_value())
+            ///
+            /// An opaque STRUCT type (its only field VARSIZED, e.g. a MEOS type, the STRUCT {meos: VARSIZED} of its bytes)
+            /// whose name is also a registered logical function is called as that function: it is built by its plugin's
+            /// functions (MEOS's `tgeompoint(...)`, `stbox(...)`), never by reinterpreting the bytes of an arbitrary
+            /// VARSIZED as its value. A structural STRUCT (Point{x, y}, MovingPoint{lon, lat, ts}) keeps its field-wise
+            /// constructor even when a function of the same name exists.
+            const auto dataType = DataTypeProvider::tryProvideDataType(funcName);
+            const bool opaqueStruct = dataType.has_value() && dataType->type == DataType::Type::STRUCT && dataType->fields.size() == 1
+                && dataType->fields[0].second.type == DataType::Type::VARSIZED;
+            const bool functionShadowsStruct = opaqueStruct && LogicalFunctionRegistry::instance().contains(funcName);
+            if (dataType.has_value() && !functionShadowsStruct)
             {
                 if (dataType->type != DataType::Type::STRUCT && context->argument.size() != 1)
                 {
@@ -1455,12 +1466,39 @@ void AntlrSQLQueryPlanCreator::exitFunctionCall(AntlrSQLParser::FunctionCallCont
                         numArgs,
                         helpers.top().functionBuilder.size());
                 }
+                /// A plugin aggregation over one expression (not a plain field) aggregates a temporary field the expression is
+                /// projected into before the aggregation, as the built-in aggregations do (ensureFieldAccessArgument)
+                if (numArgs == 1 && !LogicalFunctionRegistry::instance().contains(funcName)
+                    && AggregationLogicalFunctionRegistry::instance().contains(funcName))
+                {
+                    ensureFieldAccessArgument();
+                }
                 auto argsBegin = helpers.top().functionBuilder.end() - static_cast<std::ptrdiff_t>(numArgs);
                 std::vector<LogicalFunction> funcArgs(argsBegin, helpers.top().functionBuilder.end());
-                if (auto logicalFunction = LogicalFunctionProvider::tryProvide(funcName, std::move(funcArgs)))
+                if (auto logicalFunction = LogicalFunctionProvider::tryProvide(funcName, funcArgs))
                 {
                     helpers.top().functionBuilder.resize(helpers.top().functionBuilder.size() - numArgs);
                     helpers.top().functionBuilder.push_back(*logicalFunction);
+                }
+                else if (
+                    const auto aggregation = AggregationLogicalFunctionRegistry::instance().find(funcName); aggregation.has_value()
+                    && numArgs >= 1 && funcArgs.front().tryGetAs<UnboundFieldAccessLogicalFunction>()
+                    && std::ranges::all_of(
+                        funcArgs | std::views::drop(1),
+                        [](const LogicalFunction& argument) { return argument.tryGetAs<ConstantValueLogicalFunction>().has_value(); }))
+                {
+                    /// An aggregation a plugin registers (e.g. the MEOS aggregates), over the field of its first argument and
+                    /// the constants after it; the field stays on the builder for the name of the result, as for COUNT.
+                    /// Ported from MobilityNebula's parser fallback.
+                    std::vector<LogicalFunction> literals(funcArgs.begin() + 1, funcArgs.end());
+                    helpers.top().functionBuilder.resize(helpers.top().functionBuilder.size() - (numArgs - 1));
+                    helpers.top().windowAggs.emplace_back(
+                        (*aggregation)(AggregationLogicalFunctionRegistryArguments{
+                            .on = {helpers.top().functionBuilder.back().getAs<UnboundFieldAccessLogicalFunction>()},
+                            .includeNullValues = false,
+                            .literals = std::move(literals)}),
+                        std::nullopt);
+                    isAggregation = true;
                 }
                 else
                 {
