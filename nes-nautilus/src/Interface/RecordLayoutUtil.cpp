@@ -53,7 +53,24 @@ VarVal readFieldValue(const DataType& dataType, const nautilus::val<int8_t*>& ad
         /// Inline storage: the struct's bytes live directly in the tuple at `varValRef`. Per-field offsets are determined by `StructData`'s inline-layout rules.
         /// Nested var-sized fields keep their stored reference and are resolved through `loadVarSized` on access. The slot must not be
         /// rewritten, as the same stored record may be read repeatedly (e.g. by a nested loop join) or concurrently.
-        return VarVal{StructData{varValRef, dataType.fields, loadVarSized}, dataType.nullable, null};
+        /// Nothing is stored for the indirect values of a null struct (writeFieldValue), so none is loaded: its fields are empty.
+        VarSizedLoadFn loadUnlessNull = loadVarSized;
+        if (dataType.nullable)
+        {
+            loadUnlessNull = [loadVarSized, null](const nautilus::val<int8_t*>& slot)
+            {
+                nautilus::val<int8_t*> ptr = nullptr;
+                nautilus::val<uint64_t> len = 0;
+                if (!null)
+                {
+                    const auto loaded = loadVarSized(slot);
+                    ptr = loaded.first;
+                    len = loaded.second;
+                }
+                return std::pair<nautilus::val<int8_t*>, nautilus::val<uint64_t>>{ptr, len};
+            };
+        }
+        return VarVal{StructData{varValRef, dataType.fields, std::move(loadUnlessNull)}, dataType.nullable, null};
     }
     if (dataType.type == DataType::Type::FIXEDSIZED)
     {

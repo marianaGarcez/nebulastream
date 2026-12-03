@@ -123,7 +123,8 @@ getAggregationPhysicalFunctions(const WindowedAggregationLogicalOperator& logica
             resultFieldIdentifier,
             tupleLayout,
             descriptor.function.shallIncludeNullValues(),
-            std::move(scalarFunctions));
+            std::move(scalarFunctions),
+            descriptor.function);
         if (const auto aggregationFactory = AggregationPhysicalFunctionRegistry::instance().find(std::string{name}))
         {
             aggregationPhysicalFunctions.push_back((*aggregationFactory)(std::move(aggregationArguments)));

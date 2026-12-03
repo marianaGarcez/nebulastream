@@ -90,6 +90,10 @@ static void ensureMeosInitialized()
         tzset();
 
         meos_initialize();
+        /// meos_initialize installs the default handler, which exits the process on a MEOS error. The generated
+        /// kernels (MeosKernelRuntime.hpp, MeosRuntime::raised) read meos_errno after each call and raise it as a
+        /// NebulaStream error instead, which needs the non-exiting handler; it must come after meos_initialize.
+        meos_initialize_noexit_error_handler();
         meos_initialized = true;
         /// Register cleanup function to be called at program exit
         std::atexit(cleanupMeos);
@@ -540,7 +544,7 @@ void Meos::ensureMeosInitialized()
 int Meos::safe_edwithin_tgeo_geo(const Temporal* temp, const GSERIALIZED* gs, double dist)
 {
     std::lock_guard<std::mutex> lk(meos_exec_mutex);
-    return edwithin_tgeo_geo(temp, gs, dist);
+    return edwithin_tgeo_geo(temp, gs, dist, /*spheroid*/ false);
 }
 
 int Meos::safe_eintersects_tgeo_geo(const Temporal* temp, const GSERIALIZED* gs)
@@ -558,7 +562,7 @@ Temporal* Meos::safe_tgeo_at_stbox(const Temporal* temp, const STBox* box, bool 
 double Meos::safe_nad_tgeo_tgeo(const Temporal* temp1, const Temporal* temp2)
 {
     std::lock_guard<std::mutex> lk(meos_exec_mutex);
-    return nad_tgeo_tgeo(temp1, temp2);
+    return nad_tgeo_tgeo(temp1, temp2, /*spheroid*/ false);
 }
 
 /// SpatioTemporalBox implementation

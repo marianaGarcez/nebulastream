@@ -85,6 +85,7 @@
 #include <CommonParserFunctions.hpp>
 #include <DataTypeRegistry.hpp>
 #include <ErrorHandling.hpp>
+#include <LogicalFunctionRegistry.hpp>
 #include <ParserUtil.hpp>
 
 namespace NES::Parsers
@@ -1368,23 +1369,38 @@ void AntlrSQLQueryPlanCreator::exitFunctionCall(AntlrSQLParser::FunctionCallCont
             isAggregation = true;
             break;
         default:
-            /// Check if the is a  aggregation function registered under the key funcName.
+            /// Check if the is a  aggregation function registered under the key funcName. A scalar function of the same name
+            /// takes precedence (a MEOS function and a MEOS aggregate may share a name).
             const auto numArgs = context->argument.size();
-            if (const auto aggFactory = AggregationLogicalFunctionRegistry::instance().find(funcName))
+            auto aggFactory = AggregationLogicalFunctionRegistry::instance().find(funcName);
+            if (LogicalFunctionRegistry::instance().contains(funcName))
             {
-                if (numArgs != 1)
+                aggFactory.reset();
+            }
+            if (aggFactory)
+            {
+                if (numArgs < 1 || numArgs > functionBuilder.size())
+                {
+                    throw InvalidQuerySyntax("Aggregation function {} got {} arguments at {}", funcName, numArgs, context->getText());
+                }
+
+                /// The arguments after the first are the constants of the query, as in `aggregation(field, constant, ...)`
+                /// (e.g. the MEOS aggregates). Ported from MobilityNebula's parser fallback.
+                const auto literalsBegin = functionBuilder.end() - static_cast<std::ptrdiff_t>(numArgs - 1);
+                std::vector<LogicalFunction> literals(literalsBegin, functionBuilder.end());
+                if (!std::ranges::all_of(
+                        literals, [](const LogicalFunction& argument) { return argument.tryGetAs<ConstantValueLogicalFunction>().has_value(); }))
                 {
                     throw InvalidQuerySyntax(
-                        "Aggregation functions currently require exactly one argument. Got {} for aggregation function {}.",
-                        numArgs,
-                        funcName);
+                        "Aggregation function {} takes one expression followed by constants at {}", funcName, context->getText());
                 }
+                functionBuilder.resize(functionBuilder.size() - (numArgs - 1));
 
                 /// Aggregation functions only accept field accesses as input. An expression argument is desugared into a pre-aggregation projection, just like for the built-in aggregations.
                 ensureFieldAccessArgument();
                 const std::vector<AggregationFieldAccess> aggInput{functionBuilder.back().getAs<UnboundFieldAccessLogicalFunction>()};
 
-                const AggregationLogicalFunctionRegistryArguments aggArgs{aggInput, false};
+                const AggregationLogicalFunctionRegistryArguments aggArgs{aggInput, false, std::move(literals)};
                 const WindowAggregationLogicalFunction aggFunc = (*aggFactory)(aggArgs);
                 helpers.top().windowAggs.emplace_back(aggFunc, std::nullopt);
                 isAggregation = true;
@@ -1412,7 +1428,15 @@ void AntlrSQLQueryPlanCreator::exitFunctionCall(AntlrSQLParser::FunctionCallCont
                     functionBuilder.resize(functionBuilder.size() - numArgs);
                     functionBuilder.emplace_back(ConstructVectorLogicalFunction(std::move(args)));
                 }
-                else if (const auto dataType = DataTypeProvider::tryProvideDataType(funcName); dataType.has_value())
+                /// An opaque STRUCT type (its only field VARSIZED, e.g. a MEOS type, the STRUCT {meos: VARSIZED} of its bytes)
+                /// whose name is also a registered logical function is called as that function: it is built by its plugin's
+                /// functions (MEOS's `tgeompoint(...)`, `stbox(...)`), never by reinterpreting the bytes of an arbitrary
+                /// VARSIZED as its value. A structural STRUCT (TemporalPoint{lon, lat, ts}) keeps its field-wise
+                /// constructor even when a function of the same name exists.
+                else if (const auto dataType = DataTypeProvider::tryProvideDataType(funcName); dataType.has_value()
+                         && !(dataType->type == DataType::Type::STRUCT && dataType->fields.size() == 1
+                              && dataType->fields[0].second.type == DataType::Type::VARSIZED
+                              && LogicalFunctionRegistry::instance().contains(funcName)))
                 {
                     if (dataType->type != DataType::Type::STRUCT)
                     {

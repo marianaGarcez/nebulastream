@@ -1,0 +1,41 @@
+# name: function/meos/MeosGeneratedAggregates.test
+# description: MEOS aggregates generated from the MEOS catalog, reached through the parser's fallback to plugin
+#              aggregations. appendInstantAgg folds the instants of a window, in time order, into one trajectory
+#              (a TGEOMPOINT sequence), the native trajectory type. Timestamps are milliseconds from the Unix epoch;
+#              946684800000 is 2000-01-01 00:00:00 UTC. Vehicle 1's trip bends at (5 3): MEOS normalizes a linear
+#              sequence, so an instant on the straight line between its neighbours (at constant speed) would be dropped.
+# groups: [Function, Meos, Aggregation, WindowOperators]
+
+CREATE LOGICAL SOURCE gps(vehicle UINT64 NOT NULL, pt VARSIZED NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR gps TYPE File;
+ATTACH INLINE
+1,POINT(10 0),946684810000
+1,POINT(0 0),946684800000
+2,POINT(0 0),946684800000
+1,POINT(5 3),946684805000
+2,POINT(0 4),946684804000
+
+# The trajectory is a MEOS value the scalar functions take: its number of instants, per vehicle and window
+SELECT start, end, vehicle, numInstants(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS n FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+946684800000,946688400000,1,3
+946684800000,946688400000,2,2
+
+# One trajectory per vehicle and window, its instants in time order whatever order they arrived in
+SELECT asText(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS trip FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(5 3)@2000-01-01 00:00:05+00, POINT(10 0)@2000-01-01 00:00:10+00]
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(0 4)@2000-01-01 00:00:04+00]
+
+# A collinear instant at constant speed is normalized away, as MobilityDB's appendInstant does: (5 0) at 5 s lies on
+# the straight line from (0 0) at 0 s to (10 0) at 10 s
+CREATE LOGICAL SOURCE straight(pt VARSIZED NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR straight TYPE File;
+ATTACH INLINE
+POINT(0 0),946684800000
+POINT(5 0),946684805000
+POINT(10 0),946684810000
+
+SELECT asText(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS trip FROM straight WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]
