@@ -54,7 +54,10 @@ struct MeosAggregate
 /// tools/codegen/codegen_nebula_sql.py writes from the catalog
 std::span<const MeosAggregate> meosAggregates();
 
-/// The MEOS aggregate of the name, none for a name the catalog does not state
+/// The aggregates over MEOS values written by hand (stayLocationsAgg, clusterDBSCANAgg), in the order of their names
+std::span<const MeosAggregate> meosCustomAggregates();
+
+/// The MEOS aggregate of the name, the catalog's or one written by hand, none for any other name
 std::optional<MeosAggregate> meosAggregate(std::string_view name);
 
 /// A MEOS aggregate called by its name (tCount, mergeAgg, extent, appendInstantAgg, ...), over a field and the

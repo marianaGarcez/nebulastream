@@ -92,7 +92,7 @@ void describe(PluginDescriptor& descriptor)
     /// fallback to the AggregationLogicalFunctionRegistry for a name no scalar function takes
     const auto unreflectAggregation = [](const Reflected& data, const ReflectionContext& context) -> WindowAggregationLogicalFunction
     { return context.unreflect<MeosAggregationLogicalFunction>(data); };
-    for (const auto& aggregate : meosAggregates())
+    const auto describeAggregate = [&](const MeosAggregate& aggregate)
     {
         descriptor.entries.push_back(
             EntryProvision{
@@ -122,6 +122,13 @@ void describe(PluginDescriptor& descriptor)
                     .registryClassName = "AggregationLogicalFunctionUnreflectionRegistry",
                     .key = std::string{key},
                     .entry = std::any{AggregationLogicalFunctionUnreflectionRegistry::EntryType{unreflectAggregation}}});
+        }
+    };
+    for (const auto aggregates : {meosAggregates(), meosCustomAggregates()})
+    {
+        for (const auto& aggregate : aggregates)
+        {
+            describeAggregate(aggregate);
         }
     }
 }

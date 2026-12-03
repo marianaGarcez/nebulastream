@@ -113,13 +113,15 @@ DataType fieldType(const AggregationFieldAccess& field)
 
 std::optional<MeosAggregate> meosAggregate(const std::string_view name)
 {
-    const auto aggregates = meosAggregates();
-    const auto found = std::ranges::lower_bound(aggregates, name, {}, &MeosAggregate::name);
-    if (found == aggregates.end() or found->name != name)
+    for (const auto aggregates : {meosAggregates(), meosCustomAggregates()})
     {
-        return std::nullopt;
+        const auto found = std::ranges::lower_bound(aggregates, name, {}, &MeosAggregate::name);
+        if (found != aggregates.end() and found->name == name)
+        {
+            return *found;
+        }
     }
-    return *found;
+    return std::nullopt;
 }
 
 MeosAggregationLogicalFunction::MeosAggregationLogicalFunction(

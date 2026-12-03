@@ -1,0 +1,72 @@
+# name: function/meos/MeosStops.test
+# description: Stop detection and clustering. MEOS's temporal_stops (stops) and scikit-mobility's stay_locations
+#              (stayLocationsAgg) are different algorithms: over vehicle 1 only the second finds a stop, since it
+#              measures the stay up to the first point outside the area. 0.001 degrees at the equator is 111 m.
+# groups: [Function, Meos, Aggregation, WindowOperators]
+
+CREATE LOGICAL SOURCE gps(vehicle UINT64 NOT NULL, pt VARSIZED NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR gps TYPE File;
+ATTACH INLINE
+1,POINT(0 0),946684800000
+1,POINT(0.001 0),946685400000
+1,POINT(0.0005 0),946685700000
+1,POINT(0.05 0),946687200000
+2,POINT(0 0),946684800000
+2,POINT(0.001 0),946685400000
+2,POINT(0.0005 0),946686600000
+2,POINT(0.05 0),946687200000
+3,POINT(0 0),946684800000
+
+# MEOS stops: within 0.002 degrees for 20 minutes. Vehicle 1 stays 15 minutes and vehicle 3 has one point
+SELECT vehicle, asText(stops(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), FLOAT64(0.002), VARSIZED('20 minutes'))) AS s FROM gps WHERE vehicle = UINT64(2) GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+2,{[POINT(0 0)@2000-01-01 00:00:00+00, POINT(0.001 0)@2000-01-01 00:10:00+00, POINT(0.0005 0)@2000-01-01 00:30:00+00]}
+
+# No stop: NULL
+SELECT vehicle, asText(stops(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), FLOAT64(0.002), VARSIZED('20 minutes'))) AS s FROM gps WHERE vehicle = UINT64(1) GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,NULL
+
+# One point: NULL
+SELECT vehicle, asText(stops(appendInstantAgg(tgeompoint(geometryFromText(pt), ts)), FLOAT64(0.002), VARSIZED('20 minutes'))) AS s FROM gps WHERE vehicle = UINT64(3) GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+3,NULL
+
+# An aggregate followed by constants takes a plain field, so the point is built in a subquery.
+# stay_locations: radius 0.2 km, 20 minutes; vehicle 3 has one point: NULL
+SELECT vehicle, asText(stayLocationsAgg(p, FLOAT64(0.2), FLOAT64(20))) AS s FROM (SELECT vehicle, ts, tgeompoint(geometryFromText(pt), ts) AS p FROM gps) GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,{[POINT(0.0005 0)@2000-01-01 00:00:00+00, POINT(0.0005 0)@2000-01-01 00:40:00+00)}
+2,{[POINT(0.0005 0)@2000-01-01 00:00:00+00, POINT(0.0005 0)@2000-01-01 00:40:00+00)}
+3,NULL
+
+# The same, with a gap of more than 15 minutes ending the stay: no stop
+SELECT vehicle, asText(stayLocationsAgg(p, FLOAT64(0.2), FLOAT64(20), FLOAT64(15))) AS s FROM (SELECT vehicle, ts, tgeompoint(geometryFromText(pt), ts) AS p FROM gps WHERE vehicle = UINT64(1)) GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,NULL
+
+# Duration of a trip: an interval is carried as its text
+SELECT vehicle, duration(appendInstantAgg(tgeompoint(geometryFromText(pt), ts))) AS d FROM gps WHERE vehicle = UINT64(2) GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+2,00:40:00
+
+CREATE LOGICAL SOURCE stop(u UINT64 NOT NULL, center VARSIZED NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR stop TYPE File;
+ATTACH INLINE
+1,POINT(0 0),946684800000
+1,POINT(10 0),946684801000
+1,POINT(5000 5000),946684803000
+1,POINT(0 10),946684802000
+1,POINT(1000 1000),946684804000
+1,POINT(1005 1000),946684805000
+1,POINT(1000 1005),946684806000
+
+# DBSCAN over the stops of a user, -1 for noise
+SELECT u, asText(clusterDBSCANAgg(p, FLOAT64(50), INT32(3))) AS c FROM (SELECT u, ts, tgeompoint(geometryFromText(center), ts) AS p FROM stop) GROUP BY u WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,{0@2000-01-01 00:00:00+00, 0@2000-01-01 00:00:01+00, 0@2000-01-01 00:00:02+00, -1@2000-01-01 00:00:03+00, 1@2000-01-01 00:00:04+00, 1@2000-01-01 00:00:05+00, 1@2000-01-01 00:00:06+00}
+
+# The generated scalar over an array of geometries: the ids of the clusters, as a set
+SELECT asText(setMake(clusterDBSCAN(getValues(setUnionAgg(geometryFromText(center))), FLOAT64(50), INT32(3)))) AS ids FROM stop GROUP BY u WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+{-1, 0, 1}
