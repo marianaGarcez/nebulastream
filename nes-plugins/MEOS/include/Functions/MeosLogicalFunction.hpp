@@ -55,7 +55,14 @@ struct MeosFunction
 /// tools/codegen/codegen_nebula_sql.py writes from the catalog
 std::span<const MeosFunction> meosFunctions();
 
-/// The MEOS function of the SQL name, none for a name the catalog does not state
+/// The MEOS functions written by hand (Runtime/MeosCustomFunctions.cpp), over types the catalog does not know
+std::span<const MeosFunction> meosCustomFunctions();
+
+/// The functions of the catalog with the signatures of the hand-written ones of the same name added after theirs,
+/// in the order of their SQL names: the functions the logical operators register
+std::span<const MeosFunction> meosAllFunctions();
+
+/// The MEOS function of the SQL name (meosAllFunctions), none for a name no MEOS function has
 std::optional<MeosFunction> meosFunction(std::string_view name);
 
 /// A MEOS function called by its SQL name, as the MEOS catalog states it (eIntersects, tgeompointFromText,

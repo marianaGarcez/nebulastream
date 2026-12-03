@@ -66,12 +66,12 @@ if (H3_INCLUDE_DIR)
 endif ()
 
 add_library(nes-meos-logical STATIC Runtime/MeosLogicalRegistration.cpp Runtime/MeosLogicalFunction.cpp
-        Runtime/MeosAggregationLogicalFunction.cpp Runtime/MeosCustomAggregations.cpp)
+        Runtime/MeosAggregationLogicalFunction.cpp Runtime/MeosCustomAggregations.cpp Runtime/MeosCustomFunctions.cpp)
 target_link_libraries(nes-meos-logical PUBLIC nes-meos PRIVATE $<COMPILE_ONLY:nes-logical-operators> reflectcpp::reflectcpp)
 link_plugin_library(nes-logical-operators "$<LINK_LIBRARY:WHOLE_ARCHIVE,nes-meos-logical>")
 
 add_library(nes-meos-physical STATIC Runtime/MeosPhysicalFunction.cpp Runtime/MeosAggregationPhysicalFunction.cpp
-        Runtime/MeosCustomAggregationKernels.cpp)
+        Runtime/MeosCustomAggregationKernels.cpp Runtime/MeosCustomFunctionKernels.cpp)
 # Each generated kernel file holds ~250 kernels over the MEOS headers and needs several GB to compile; compiling them
 # all at once exhausts the memory of a typical dev container, so Ninja runs at most NES_MEOS_KERNEL_JOBS of them in
 # parallel (the rest of the build keeps its full parallelism)

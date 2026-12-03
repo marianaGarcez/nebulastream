@@ -22,6 +22,7 @@
 #include <vector>
 #include <DataTypes/DataType.hpp>
 #include <Functions/LogicalFunction.hpp>
+#include <Operators/Windows/Aggregations/AggregationScalarFunctions.hpp>
 #include <Operators/Windows/Aggregations/WindowAggregationLogicalFunction.hpp>
 #include <Schema/Field.hpp>
 #include <Schema/Schema.hpp>
@@ -89,6 +90,10 @@ public:
     [[nodiscard]] AggregationFieldAccess getInputFunction() const { return inputFunction; }
 
     [[nodiscard]] const std::vector<LogicalFunction>& getLiterals() const { return literals; }
+
+    /// A MEOS aggregate computes in its kernels, so it needs none of the scalar functions (lift, combine, ...) a
+    /// built-in aggregation over a plugin type does
+    [[nodiscard]] static LogicalScalarFunctions getScalarFunctions() { return {}; }
 
     [[nodiscard]] std::string explain(ExplainVerbosity verbosity) const;
     [[nodiscard]] bool operator==(const MeosAggregationLogicalFunction& other) const;

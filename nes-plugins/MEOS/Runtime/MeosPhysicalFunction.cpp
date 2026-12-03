@@ -24,6 +24,7 @@
 #include <vector>
 #include <DataTypes/DataType.hpp>
 #include <DataTypes/StructData.hpp>
+#include <DataTypes/VectorData.hpp>
 #include <DataTypes/VarVal.hpp>
 #include <DataTypes/VariableSizedData.hpp>
 #include <Functions/PhysicalFunction.hpp>
@@ -94,6 +95,12 @@ void nameArgument(int8_t* slot, const uint64_t size, const int8_t* content)
 {
     const MeosRuntime::Argument argument{.size = size, .content = content};
     std::memcpy(slot, &argument, sizeof(argument));
+}
+
+/// Whether the type is a STRUCT whose one field is a VECTOR, as Leo's TemporalPointSequence is
+bool isVectorStructType(const DataType& type)
+{
+    return type.type == DataType::Type::STRUCT and type.fields.size() == 1 and type.fields[0].second.type == DataType::Type::VECTOR;
 }
 
 /// Whether the kernel answered no value
@@ -170,6 +177,16 @@ VarVal MeosPhysicalFunction::execute(const Record& record, ArenaRef& arena) cons
         auto slot = arena.allocateMemory(nautilus::val<size_t>(sizeof(MeosRuntime::Argument)));
         if (argumentTypes[i] == DataType::Type::VARSIZED)
         {
+            if (isVectorStructType(inputTypes[i]))
+            {
+                /// A STRUCT whose one field is a VECTOR (Leo's TemporalPointSequence {sequence: VECTOR<TemporalPoint>}): the
+                /// kernel takes the bytes of its elements, laid one after the other
+                const auto elements = values[i].getRawValueAs<StructData>().at(size_t{0}).getRawValueAs<VectorData>();
+                const nautilus::val<uint64_t> elementSize = inputTypes[i].fields[0].second.elementType->getSizeInBytesWithoutNull();
+                nautilus::invoke(nameArgument, slot, elements.getNumElements() * elementSize, elements.getRawPtr());
+                pointers.emplace_back(slot);
+                continue;
+            }
             /// A MEOS type is its STRUCT {meos: VARSIZED}: the kernel takes the bytes of its one field
             const auto data = isMeosStructType(inputTypes[i])
                 ? values[i].getRawValueAs<StructData>().at(size_t{0}).getRawValueAs<VariableSizedData>()

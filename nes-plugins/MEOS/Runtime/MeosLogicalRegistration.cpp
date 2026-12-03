@@ -62,7 +62,7 @@ void describe(PluginDescriptor& descriptor)
 
     const auto unreflect = [](const Reflected& data, const ReflectionContext& context) -> LogicalFunction
     { return context.unreflect<MeosLogicalFunction>(data); };
-    for (const auto& function : meosFunctions())
+    for (const auto& function : meosAllFunctions())
     {
         descriptor.entries.push_back(
             EntryProvision{

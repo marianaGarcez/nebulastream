@@ -16,8 +16,11 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <deque>
+#include <map>
 #include <optional>
 #include <ranges>
+#include <set>
 #include <span>
 #include <string>
 #include <string_view>
@@ -54,10 +57,51 @@ bool sameType(const DataType& left, const DataType& right)
 }
 }
 
+std::span<const MeosFunction> meosAllFunctions()
+{
+    /// The merged signatures are kept for the process, as the generated ones are, since a function keeps a span of them
+    static const std::deque<std::vector<MeosOverload>> overloads = []
+    {
+        std::map<std::string_view, std::vector<MeosOverload>> merged;
+        for (const auto table : {meosFunctions(), meosCustomFunctions()})
+        {
+            for (const auto& function : table)
+            {
+                merged[function.name].insert(merged[function.name].end(), function.overloads.begin(), function.overloads.end());
+            }
+        }
+        std::deque<std::vector<MeosOverload>> kept;
+        for (auto& [name, signatures] : merged)
+        {
+            kept.push_back(std::move(signatures));
+        }
+        return kept;
+    }();
+    static const std::vector<MeosFunction> functions = []
+    {
+        std::set<std::string_view> names;
+        for (const auto table : {meosFunctions(), meosCustomFunctions()})
+        {
+            for (const auto& function : table)
+            {
+                names.insert(function.name);
+            }
+        }
+        std::vector<MeosFunction> all;
+        size_t i = 0;
+        for (const auto name : names)
+        {
+            all.push_back(MeosFunction{name, overloads[i++]});
+        }
+        return all;
+    }();
+    return functions;
+}
+
 std::optional<MeosFunction> meosFunction(const std::string_view name)
 {
     /// The table is in the order of the SQL names (tools/codegen/codegen_nebula_sql.py writes it sorted)
-    const auto functions = meosFunctions();
+    const auto functions = meosAllFunctions();
     const auto found = std::ranges::lower_bound(functions, name, {}, &MeosFunction::name);
     if (found != functions.end() and found->name == name)
     {
