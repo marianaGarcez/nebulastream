@@ -74,7 +74,24 @@ VarVal readFieldValue(const DataType& dataType, const nautilus::val<int8_t*>& ad
     }
     if (dataType.type == DataType::Type::STRUCT && hasIndirectValues(dataType))
     {
-        auto loader = [loadVarSized](const DataType& type, const nautilus::val<int8_t*>& ptr)
+        /// Nothing is stored for the indirect values of a null struct (writeFieldValue), so none is loaded: its fields are empty
+        VarSizedLoadFn loadUnlessNull = loadVarSized;
+        if (dataType.nullable)
+        {
+            loadUnlessNull = [loadVarSized, null](const nautilus::val<int8_t*>& slot)
+            {
+                nautilus::val<int8_t*> ptr = nullptr;
+                nautilus::val<uint64_t> len = 0;
+                if (!null)
+                {
+                    const auto loaded = loadVarSized(slot);
+                    ptr = loaded.first;
+                    len = loaded.second;
+                }
+                return std::pair<nautilus::val<int8_t*>, nautilus::val<uint64_t>>{ptr, len};
+            };
+        }
+        auto loader = [loadVarSized = std::move(loadUnlessNull)](const DataType& type, const nautilus::val<int8_t*>& ptr)
         {
             auto nestedType = type;
             nestedType.nullable = false; // Existing composite layout omits nested null bytes.
