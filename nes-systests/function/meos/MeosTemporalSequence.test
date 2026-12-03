@@ -1,0 +1,49 @@
+# name: function/meos/MeosTemporalSequence.test
+# description: Leo's native trajectory, the TemporalPointSequence the TEMPORAL_SEQUENCE aggregate answers, handed to the
+#              MEOS functions through tgeompoint(TemporalPointSequence), which makes it a MEOS TGEOMPOINT: a linear
+#              sequence, normalized as appendInstantAgg's is. Timestamps are milliseconds from the Unix epoch;
+#              946684800000 is 2000-01-01 00:00:00 UTC. Vehicle 1 goes (0 0) -> (5 3) -> (10 0) in 10 s, vehicle 2
+#              (0 0) -> (0 4) in 4 s; the rows arrive out of order. The
+#              same trips folded by appendInstantAgg are in MeosGeneratedAggregates.test.
+# groups: [Function, Meos, Aggregation, WindowOperators]
+
+CREATE LOGICAL SOURCE gps(vehicle UINT64 NOT NULL, lon FLOAT64 NOT NULL, lat FLOAT64 NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR gps TYPE File;
+ATTACH INLINE
+1,10.0,0.0,946684810000
+1,0.0,0.0,946684800000
+2,0.0,0.0,946684800000
+1,5.0,3.0,946684805000
+2,0.0,4.0,946684804000
+
+# The native trajectory as MEOS sees it: its instants in time order, whatever order they arrived in
+SELECT asText(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS trip FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(5 3)@2000-01-01 00:00:05+00, POINT(10 0)@2000-01-01 00:00:10+00]
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(0 4)@2000-01-01 00:00:04+00]
+
+# Any MEOS function takes it: its number of instants, its nearest approach to the point (5 2), whether it passes within
+# 1.5 of it
+SELECT vehicle, numInstants(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS n, nearestApproachDistance(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts))), geometryFromText(VARSIZED('POINT(5 2)'))) AS nad, eDwithin(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts))), geometryFromText(VARSIZED('POINT(5 2)')), FLOAT64(1.5)) AS near FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,3,0.857493,true
+2,2,5.000000,false
+
+# MEOS interpolates between the recorded points: at 1 s, vehicle 1 is at (1 0.6) and vehicle 2 at (0 1)
+SELECT vehicle, asText(valueAtTimestamp(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts))), UINT64(946684801000))) AS at1s FROM gps GROUP BY vehicle WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+1,POINT(1 0.6)
+2,POINT(0 1)
+
+# A collinear instant at constant speed is normalized away, as appendInstantAgg's is: (5 0) at 5 s lies on the straight
+# line from (0 0) at 0 s to (10 0) at 10 s
+CREATE LOGICAL SOURCE straight(lon FLOAT64 NOT NULL, lat FLOAT64 NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR straight TYPE File;
+ATTACH INLINE
+0.0,0.0,946684800000
+5.0,0.0,946684805000
+10.0,0.0,946684810000
+
+SELECT asText(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS trip FROM straight WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+[POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]
