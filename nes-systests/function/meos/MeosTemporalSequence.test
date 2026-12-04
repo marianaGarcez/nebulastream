@@ -47,3 +47,17 @@ ATTACH INLINE
 SELECT asText(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS trip FROM straight WINDOW TUMBLING(ts, size 1 hour) INTO File();
 ----
 [POINT(0 0)@2000-01-01 00:00:00+00, POINT(10 0)@2000-01-01 00:00:10+00]
+
+# A reading sent twice, the same point at the same timestamp, is one instant of the MEOS sequence, as MEOS holds one
+# instant per timestamp
+CREATE LOGICAL SOURCE repeated(lon FLOAT64 NOT NULL, lat FLOAT64 NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR repeated TYPE File;
+ATTACH INLINE
+0.0,0.0,946684800000
+0.0,0.0,946684800000
+3.0,4.0,946684805000
+3.0,4.0,946684805000
+
+SELECT numInstants(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS n, asText(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(lon, lat, ts)))) AS trip FROM repeated WINDOW TUMBLING(ts, size 1 hour) INTO File();
+----
+2,[POINT(0 0)@2000-01-01 00:00:00+00, POINT(3 4)@2000-01-01 00:00:05+00]

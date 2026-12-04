@@ -15,13 +15,15 @@ include(${PROJECT_SOURCE_DIR}/cmake/UnreflectionRegistrationUtil.cmake)
 
 # Logical Aggregation Library
 add_library(meos_logical_aggregations STATIC
-        TemporalSequenceAggregationLogicalFunction.cpp)
+        TemporalSequenceAggregationLogicalFunction.cpp
+        TopKAggregationLogicalFunction.cpp)
 target_link_libraries(meos_logical_aggregations PRIVATE nes-logical-operators)
 target_include_directories(meos_logical_aggregations PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Physical Aggregation library
 add_library(meos_physical_aggregations STATIC
-        TemporalSequenceAggregationPhysicalFunction.cpp)
+        TemporalSequenceAggregationPhysicalFunction.cpp
+        TopKAggregationPhysicalFunction.cpp)
 target_link_libraries(meos_physical_aggregations PRIVATE nes-physical-operators)
 target_link_libraries(meos_physical_aggregations PUBLIC nes-meos)
 target_include_directories(meos_physical_aggregations PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -29,10 +31,13 @@ target_include_directories(meos_physical_aggregations PUBLIC ${CMAKE_CURRENT_SOU
 # Logical Aggregation registrations
 link_plugin_library(nes-logical-operators meos_logical_aggregations)
 add_registry_entry(AggregationLogicalFunction TemporalSequence KEY TEMPORAL_SEQUENCE)
+add_registry_entry(AggregationLogicalFunction TopK KEY TOP_K)
 
 # Physical Aggregation registrations
 link_plugin_library(nes-physical-operators meos_physical_aggregations)
 add_registry_entry(AggregationPhysicalFunction TemporalSequence KEY TEMPORAL_SEQUENCE)
+add_registry_entry(AggregationPhysicalFunction TopK KEY TOP_K)
 
 # Unreflection registrations
 add_unreflection_entry(AggregationLogicalFunction TemporalSequence KEY TEMPORAL_SEQUENCE)
+add_unreflection_entry(AggregationLogicalFunction TopK KEY TOP_K)

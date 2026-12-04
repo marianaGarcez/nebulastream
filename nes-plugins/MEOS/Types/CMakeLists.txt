@@ -11,7 +11,7 @@
 # limitations under the License.
 
 include(${PROJECT_SOURCE_DIR}/cmake/PluginRegistrationUtil.cmake)
-add_library(meos_data_types STATIC TemporalPointDataType.cpp TemporalPointSequenceDataType.cpp SpatioTemporalBoxDataType.cpp PolygonDataType.cpp TemporalPolygonDataType.cpp)
+add_library(meos_data_types STATIC TemporalPointDataType.cpp TemporalPointSequenceDataType.cpp SpatioTemporalBoxDataType.cpp PolygonDataType.cpp TemporalPolygonDataType.cpp NeighborDataTypes.cpp)
 target_link_libraries(meos_data_types PRIVATE nes-data-types)
 target_include_directories(meos_data_types PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
@@ -24,3 +24,7 @@ add_registry_entry(DataType TemporalPointSequence)
 add_registry_entry(DataType SpatioTemporalBox)
 add_registry_entry(DataType Polygon)
 add_registry_entry(DataType TemporalPolygon)
+add_registry_entry(DataType Neighbor)
+add_registry_entry(DataType Neighbors)
+add_registry_entry(DataType NeighborPair)
+add_registry_entry(DataType NeighborPairs)
