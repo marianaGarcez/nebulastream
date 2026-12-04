@@ -107,8 +107,20 @@ int8_t* tgeompointOfTemporalPointSequence(int8_t* a0, int8_t* out)
         }
     };
     meos_errno_reset();
+    /// TEMPORAL_SEQUENCE answers its points in time order, keeping a point repeated at the same timestamp, as a source
+    /// sending a reading twice repeats it; a MEOS sequence holds one instant per timestamp, so only the first is kept
+    bool first = true;
+    uint64_t previous = 0;
     for (size_t i = 0; i < count; ++i)
     {
+        uint64_t ts = 0;
+        std::memcpy(&ts, points + (i * TEMPORAL_POINT_SIZE) + (2 * sizeof(double)), sizeof(ts));
+        if (not first and ts == previous)
+        {
+            continue;
+        }
+        first = false;
+        previous = ts;
         TInstant* instant = instantOf(points + (i * TEMPORAL_POINT_SIZE));
         if (instant == nullptr)
         {
@@ -118,7 +130,7 @@ int8_t* tgeompointOfTemporalPointSequence(int8_t* a0, int8_t* out)
         }
         instants.push_back(instant);
     }
-    TSequence* sequence = tsequence_make(instants.data(), static_cast<int>(count), true, true, LINEAR, true);
+    TSequence* sequence = tsequence_make(instants.data(), static_cast<int>(instants.size()), true, true, LINEAR, true);
     release();
     MeosRuntime::raised("tsequence_make");
     if (sequence == nullptr)

@@ -1,0 +1,41 @@
+# name: function/meos/TopK.test
+# description: TOP_K(candidate, k), the k candidates of a window with the smallest distance, nearest first, as
+#              MobilityNebula's KNN_AGG keeps them: a Neighbor(distance, id) answered as Neighbors, a
+#              NeighborPair(distance, id1, id2) as NeighborPairs. Every candidate is kept as it comes, so an id may appear
+#              twice; candidates at the same distance rank by their ids, whatever order the rows arrive in.
+# groups: [Function, Meos, Aggregation, WindowOperators]
+
+CREATE LOGICAL SOURCE readings(train UINT64 NOT NULL, other UINT64 NOT NULL, dist FLOAT64 NOT NULL, ts UINT64 NOT NULL);
+CREATE PHYSICAL SOURCE FOR readings TYPE File;
+ATTACH INLINE
+1,10,5.0,1000
+1,11,1.0,2000
+1,12,3.0,3000
+1,9,1.0,4000
+1,11,0.5,5000
+2,20,2.0,1000
+2,21,7.0,2000
+
+# The 2 nearest per train: train 1's 0.5 to 11, then 1.0 to 9 before 1.0 to 11 (the same distance, the smaller id first)
+SELECT train, TOP_K(Neighbor(dist, other), 2) AS nearest FROM readings GROUP BY train WINDOW TUMBLING(ts, size 60 sec) INTO FILE('JSON' as "SINK".OUTPUT_FORMAT);
+----
+{"TRAIN":1,"NEAREST":{"neighbors":[{"distance":0.5,"id":11},{"distance":1.0,"id":9}]}}
+{"TRAIN":2,"NEAREST":{"neighbors":[{"distance":2.0,"id":20},{"distance":7.0,"id":21}]}}
+
+# A k beyond the candidates keeps them all, nearest first; an id met twice (11) is kept twice, as KNN_AGG keeps it
+SELECT train, TOP_K(Neighbor(dist, other), 10) AS nearest FROM readings GROUP BY train WINDOW TUMBLING(ts, size 60 sec) INTO FILE('JSON' as "SINK".OUTPUT_FORMAT);
+----
+{"TRAIN":1,"NEAREST":{"neighbors":[{"distance":0.5,"id":11},{"distance":1.0,"id":9},{"distance":1.0,"id":11},{"distance":3.0,"id":12},{"distance":5.0,"id":10}]}}
+{"TRAIN":2,"NEAREST":{"neighbors":[{"distance":2.0,"id":20},{"distance":7.0,"id":21}]}}
+
+# The 3 nearest pairs of the window over every train, as an ORDER BY distance LIMIT 3 of the window would answer
+SELECT start, end, TOP_K(NeighborPair(dist, train, other), 3) AS closest FROM readings WINDOW TUMBLING(ts, size 60 sec) INTO FILE('JSON' as "SINK".OUTPUT_FORMAT);
+----
+{"START":0,"END":60000,"CLOSEST":{"pairs":[{"distance":0.5,"id1":1,"id2":11},{"distance":1.0,"id1":1,"id2":9},{"distance":1.0,"id1":1,"id2":11}]}}
+
+# Windows of their own: the nearest per train in each 3 s window
+SELECT train, start, TOP_K(Neighbor(dist, other), 1) AS nearest FROM readings GROUP BY train WINDOW TUMBLING(ts, size 3 sec) INTO FILE('JSON' as "SINK".OUTPUT_FORMAT);
+----
+{"TRAIN":1,"START":0,"NEAREST":{"neighbors":[{"distance":1.0,"id":11}]}}
+{"TRAIN":1,"START":3000,"NEAREST":{"neighbors":[{"distance":0.5,"id":11}]}}
+{"TRAIN":2,"START":0,"NEAREST":{"neighbors":[{"distance":2.0,"id":20}]}}
