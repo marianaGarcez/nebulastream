@@ -1,11 +1,11 @@
 # EDBT 2026 Query9 over Leo's native data types (TemporalPoint, TEMPORAL_SEQUENCE) and the generated MEOS functions
-# Per train, the distance to its nearest other train. MobilityNebula's KNN_AGG(mindist, device_id2, 3) lists the 3 nearest;
-# there is no KNN aggregate here, so this keeps the nearest distance only (k = 1).
+# Per train, its 3 nearest other trains: MobilityNebula's KNN_AGG(mindist, device_id2, 3) as TOP_K(Neighbor(distance, id), 3).
+# Every candidate is kept as it comes, so a train may appear more than once.
 # The same query, with its expected result over this data, is in nes-systests/function/meos/EdbtQueries.test.
 # Deploy: Queries/EDBT/deploy.sh Query9
 
 query: |
-  SELECT start, end, device_id, MIN(mindist) AS nearest
+  SELECT start, end, device_id, TOP_K(Neighbor(mindist, device_id2), 3) AS neighbours
   FROM (SELECT device_id, time_utc, device_id2, nearest_approach_distance(TemporalPoint(gps_lon, gps_lat, time_utc), TemporalPoint(gps_lon2, gps_lat2, time_utc2)) AS mindist
         FROM (SELECT time_utc, device_id, gps_lat, gps_lon FROM sncb_stream)
         INNER JOIN (SELECT time_utc AS time_utc2, device_id AS device_id2, gps_lat AS gps_lat2, gps_lon AS gps_lon2 FROM sncb_stream2)
@@ -27,10 +27,10 @@ sinks:
         type: UINT64
       - name: DEVICE_ID
         type: UINT64
-      - name: NEAREST
-        type: FLOAT64
+      - name: NEIGHBOURS
+        type: Neighbors
     config:
-      file_path: "Output/EDBT/query9_nearest_other_train.json"
+      file_path: "Output/EDBT/query9_nearest_trains.json"
       output_format: "JSON"
       append: "false"
 

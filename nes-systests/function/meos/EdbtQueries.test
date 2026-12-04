@@ -3,7 +3,7 @@
 #              native data types: each row's position is Leo's TemporalPoint(gps_lon, gps_lat, time_utc), a trajectory his
 #              TEMPORAL_SEQUENCE aggregate, and the MEOS predicates are the generated MEOS functions over
 #              tgeompoint(TemporalPoint) (points in SRID 4326, as Leo's MEOS wrapper makes them), or Leo's native ones
-#              where they exist (tgeo_at_stbox, nearest_approach_distance). Run over the SNCB sample of the test data;
+#              where they exist (tgeo_at_stbox, nearest_approach_distance); the k nearest are TOP_K. Run over the SNCB sample of the test data;
 #              time_utc counts seconds, read as milliseconds as in MobilityNebula. The
 #              queries sliding by 10 ms there slide by 5 s here, to keep the results short; otherwise the queries are the same.
 # groups: [Function, Meos, Aggregation, WindowOperators, Join]
@@ -84,9 +84,25 @@ SELECT device_id, start, end, TEMPORAL_SEQUENCE(TemporalPoint(gps_lon, gps_lat, 
 SELECT start, end, device_id AS device_id1, device_id2, gps_lat AS gps_lat1, gps_lat2, nearest_approach_distance(TemporalPoint(gps_lon, gps_lat, time_utc), TemporalPoint(gps_lon2, gps_lat2, time_utc2)) AS mindist FROM (SELECT * FROM sncb_stream) INNER JOIN (SELECT time_utc AS time_utc2, device_id AS device_id2, gps_lat AS gps_lat2, gps_lon AS gps_lon2 FROM sncb_stream2) ON (device_id = device_id2) WINDOW TUMBLING(time_utc, time_utc2, SIZE 10 SEC) WHERE (gps_lat - gps_lat2 > FLOAT64(2.0)) OR (gps_lat2 - gps_lat > FLOAT64(2.0)) INTO File();
 ----
 
-# Query 9: per train, the distance to its nearest other train. MobilityNebula's KNN_AGG(mindist, device_id2, 3) lists the 3
-# nearest; there is no KNN aggregate here, so this keeps the nearest distance only (k = 1)
-SELECT start, end, device_id, MIN(mindist) AS nearest FROM (SELECT device_id, time_utc, device_id2, nearest_approach_distance(TemporalPoint(gps_lon, gps_lat, time_utc), TemporalPoint(gps_lon2, gps_lat2, time_utc2)) AS mindist FROM (SELECT time_utc, device_id, gps_lat, gps_lon FROM sncb_stream) INNER JOIN (SELECT time_utc AS time_utc2, device_id AS device_id2, gps_lat AS gps_lat2, gps_lon AS gps_lon2 FROM sncb_stream2) ON (time_utc = time_utc2) WINDOW TUMBLING(time_utc, time_utc2, SIZE 10 SEC) WHERE device_id != device_id2) GROUP BY device_id WINDOW TUMBLING(time_utc, SIZE 10 SEC) INTO File();
+# Query 7: the 10 closest pairs of trains in each window, the ORDER BY mindist LIMIT 10 of MobilityNebula's query as
+# TOP_K(NeighborPair(distance, id1, id2), 10); pairs are of two trains at the same instant, as the original's pairs of
+# every two rows of a window are billions over the full data
+SELECT start, end, TOP_K(NeighborPair(mindist, device_id, device_id2), 10) AS closest FROM (SELECT time_utc, device_id, device_id2, nearest_approach_distance(TemporalPoint(gps_lon, gps_lat, time_utc), TemporalPoint(gps_lon2, gps_lat2, time_utc2)) AS mindist FROM (SELECT time_utc, device_id, gps_lat, gps_lon FROM sncb_stream) INNER JOIN (SELECT time_utc AS time_utc2, device_id AS device_id2, gps_lat AS gps_lat2, gps_lon AS gps_lon2 FROM sncb_stream2) ON (time_utc = time_utc2) WINDOW TUMBLING(time_utc, time_utc2, SIZE 10 SEC) WHERE device_id < device_id2) WINDOW TUMBLING(time_utc, SIZE 10 SEC) INTO FILE('JSON' as "SINK".OUTPUT_FORMAT);
 ----
-1722520000,1722530000,3,0.65789
-1722520000,1722530000,5,0.65789
+{"START":1722520000,"END":1722530000,"CLOSEST":{"pairs":[{"distance":0.65789,"id1":3,"id2":5},{"distance":0.660108,"id1":3,"id2":5},{"distance":0.662526,"id1":3,"id2":5},{"distance":0.664875,"id1":3,"id2":5},{"distance":0.667084,"id1":3,"id2":5},{"distance":0.672984,"id1":3,"id2":5}]}}
+
+# Query 8: each train's trajectory cleaned by MEOS's extended Kalman filter (gate 3.0, process noise 0.01, measurement
+# variance 1.0, outliers kept), MobilityNebula's TEMPORAL_EXT_KALMAN_FILTER. Per train: one trajectory over every train
+# would hold two trains at the same instant, which MEOS refuses
+SELECT device_id, start, end, asText(extendedKalmanFilter(tgeompoint(TEMPORAL_SEQUENCE(TemporalPoint(gps_lon, gps_lat, time_utc))), FLOAT64(3.0), FLOAT64(0.01), FLOAT64(1.0), FALSE)) AS cleanedtrajectory FROM sncb_stream GROUP BY device_id WINDOW TUMBLING(time_utc, SIZE 10 SEC) INTO FILE('JSON' as "SINK".OUTPUT_FORMAT);
+----
+{"DEVICE_ID":3,"START":1722520000,"END":1722530000,"CLEANEDTRAJECTORY":"[POINT(4.3658 50.6456)@1970-01-20 22:28:40.348+00, POINT(4.3658 50.6456)@1970-01-20 22:28:40.418+00, POINT(4.365957136770681 50.64570475784712)@1970-01-20 22:28:40.428+00, POINT(4.36628293219143 50.645964595567534)@1970-01-20 22:28:40.439+00, POINT(4.367151858536314 50.64661716789041)@1970-01-20 22:28:40.459+00, POINT(4.367723632931784 50.64704549676789)@1970-01-20 22:28:40.479+00]"}
+{"DEVICE_ID":5,"START":1722520000,"END":1722530000,"CLEANEDTRAJECTORY":"[POINT(4.4325 51.3001)@1970-01-20 22:28:40.348+00, POINT(4.431800699230846 51.302397702527216)@1970-01-20 22:28:40.358+00, POINT(4.431433761598838 51.30370807994297)@1970-01-20 22:28:40.368+00, POINT(4.431108519320324 51.30527434210585)@1970-01-20 22:28:40.378+00, POINT(4.4309699999998 51.307210000001746)@1970-01-20 22:28:40.388+00, POINT(4.431203789933724 51.309447623350756)@1970-01-20 22:28:40.399+00, POINT(4.431710862002264 51.31158425699737)@1970-01-20 22:28:40.409+00, POINT(4.432379394066359 51.31353580349639)@1970-01-20 22:28:40.419+00, POINT(4.433138003848984 51.31533356494867)@1970-01-20 22:28:40.429+00, POINT(4.433906957145954 51.317376460934945)@1970-01-20 22:28:40.449+00, POINT(4.434924311870453 51.319867564926234)@1970-01-20 22:28:40.52+00]"}
+{"DEVICE_ID":4,"START":1722520000,"END":1722530000,"CLEANEDTRAJECTORY":"[POINT(3.1354 51.3114)@1970-01-20 22:28:40.403+00, POINT(3.1354 51.3114)@1970-01-20 22:28:40.434+00, POINT(3.135661850875879 51.311190519299295)@1970-01-20 22:28:40.444+00, POINT(3.136025001311018 51.31089166561922)@1970-01-20 22:28:40.454+00, POINT(3.136509989729122 51.31041001837755)@1970-01-20 22:28:40.464+00, POINT(3.137219860093619 51.30978013588276)@1970-01-20 22:28:40.474+00, POINT(3.138154208207995 51.30910026605407)@1970-01-20 22:28:40.484+00, POINT(3.139255112486045 51.30837104535273)@1970-01-20 22:28:40.494+00, POINT(3.140444527972357 51.30762350771043)@1970-01-20 22:28:40.504+00, POINT(3.142220132880236 51.30652188519677)@1970-01-20 22:28:40.515+00]"}
+
+# Query 9: per train, its 3 nearest other trains, MobilityNebula's KNN_AGG(mindist, device_id2, 3) as
+# TOP_K(Neighbor(distance, id), 3); every candidate is kept as it comes, so a train may appear more than once
+SELECT start, end, device_id, TOP_K(Neighbor(mindist, device_id2), 3) AS neighbours FROM (SELECT device_id, time_utc, device_id2, nearest_approach_distance(TemporalPoint(gps_lon, gps_lat, time_utc), TemporalPoint(gps_lon2, gps_lat2, time_utc2)) AS mindist FROM (SELECT time_utc, device_id, gps_lat, gps_lon FROM sncb_stream) INNER JOIN (SELECT time_utc AS time_utc2, device_id AS device_id2, gps_lat AS gps_lat2, gps_lon AS gps_lon2 FROM sncb_stream2) ON (time_utc = time_utc2) WINDOW TUMBLING(time_utc, time_utc2, SIZE 10 SEC) WHERE device_id != device_id2) GROUP BY device_id WINDOW TUMBLING(time_utc, SIZE 10 SEC) INTO FILE('JSON' as "SINK".OUTPUT_FORMAT);
+----
+{"START":1722520000,"END":1722530000,"DEVICE_ID":3,"NEIGHBOURS":{"neighbors":[{"distance":0.65789,"id":5},{"distance":0.660108,"id":5},{"distance":0.662526,"id":5}]}}
+{"START":1722520000,"END":1722530000,"DEVICE_ID":5,"NEIGHBOURS":{"neighbors":[{"distance":0.65789,"id":3},{"distance":0.660108,"id":3},{"distance":0.662526,"id":3}]}}
