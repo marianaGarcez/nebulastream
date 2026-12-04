@@ -34,6 +34,9 @@ public:
     explicit ConstantValueVariableSizePhysicalFunction(const int8_t* value, size_t size);
     [[nodiscard]] VarVal execute(const Record& record, ArenaRef& arena) const;
 
+    /// The bytes of the constant, for a caller that computes with them before the query runs
+    [[nodiscard]] const std::vector<int8_t>& getData() const { return data; }
+
 private:
     std::vector<int8_t> data;
 };

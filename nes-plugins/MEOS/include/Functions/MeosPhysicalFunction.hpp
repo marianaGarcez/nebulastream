@@ -16,11 +16,13 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <utility>
 #include <variant>
 #include <vector>
 #include <DataTypes/DataType.hpp>
 #include <DataTypes/VarVal.hpp>
+#include <DataTypes/VariableSizedData.hpp>
 #include <Functions/PhysicalFunction.hpp>
 #include <Interface/Record.hpp>
 #include <Arena.hpp>
@@ -75,9 +77,22 @@ using MeosKernel = typename MeosKernelVariantOf<std::make_index_sequence<MEOS_KE
 /// A MEOS value travels as the nominal STRUCT {meos: VARSIZED} of its type (MeosRegistration.hpp): an argument of
 /// such a type is unwrapped to the bytes of its `meos` field before the kernel sees it, and a variable-sized answer
 /// whose result type is such a STRUCT is wrapped into it, so the kernels only ever see bytes, as MobilityNebula's do.
+///
+/// A call whose arguments are all constants, literals or calls folded themselves, is folded: the kernel is called once
+/// when the function is built and every record reads its answer, so geometryFromText('POLYGON(...)') is parsed once per
+/// query and not once per record. A call whose kernel fails then is not folded and fails when the query runs, as before.
 class MeosPhysicalFunction final
 {
 public:
+    /// The answer of a folded call: no value, or a variable-sized value's bytes, or a number's bytes in the type of the result
+    struct Folded
+    {
+        bool null = false;
+        bool nullable = false;
+        DataType::Type type = DataType::Type::UNDEFINED;
+        std::vector<int8_t> bytes;
+    };
+
     MeosPhysicalFunction(
         MeosKernel kernel,
         std::vector<DataType::Type> argumentTypes,
@@ -89,7 +104,15 @@ public:
 
     [[nodiscard]] VarVal execute(const Record& record, ArenaRef& arena) const;
 
+    /// The answer of the call, if it is folded
+    [[nodiscard]] const Folded* folded() const { return answer.get(); }
+
 private:
+    /// Calls the kernel once if every argument is a constant, and keeps its answer
+    void fold();
+    [[nodiscard]] VarVal executeFolded(ArenaRef& arena) const;
+    [[nodiscard]] VarVal answerOf(VariableSizedData value, bool nullable, const nautilus::val<bool>& null, ArenaRef& arena) const;
+
     MeosKernel kernel;
     std::vector<DataType::Type> argumentTypes;
     DataType::Type resultType;
@@ -99,6 +122,8 @@ private:
     /// The data types of the arguments and of the result as the logical plan states them: a MEOS type is its STRUCT
     std::vector<DataType> inputTypes;
     DataType outputType;
+    /// The answer of the call, folded once its arguments are all constants; shared by the copies of the function
+    std::shared_ptr<const Folded> answer;
 };
 
 static_assert(PhysicalFunctionConcept<MeosPhysicalFunction>);
