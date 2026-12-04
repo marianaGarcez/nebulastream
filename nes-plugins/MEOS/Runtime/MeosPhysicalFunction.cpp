@@ -15,11 +15,13 @@
 #include <Functions/MeosPhysicalFunction.hpp>
 
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <optional>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -28,6 +30,8 @@
 #include <DataTypes/VectorData.hpp>
 #include <DataTypes/VarVal.hpp>
 #include <DataTypes/VariableSizedData.hpp>
+#include <Functions/ConstantValuePhysicalFunction.hpp>
+#include <Functions/ConstantValueVariableSizePhysicalFunction.hpp>
 #include <Functions/PhysicalFunction.hpp>
 #include <Interface/Record.hpp>
 #include <Arena.hpp>
@@ -111,6 +115,102 @@ bool isFixedStructType(const DataType& type)
         and std::ranges::all_of(type.fields, [](const auto& field) { return field.second.isNumeric(); });
 }
 
+/// The function called with the C++ type of a number type, for a type that is a number
+template <typename Function>
+bool withNumberType(const DataType::Type type, Function&& function)
+{
+    switch (type)
+    {
+        case DataType::Type::UINT8: function.template operator()<uint8_t>(); return true;
+        case DataType::Type::UINT16: function.template operator()<uint16_t>(); return true;
+        case DataType::Type::UINT32: function.template operator()<uint32_t>(); return true;
+        case DataType::Type::UINT64: function.template operator()<uint64_t>(); return true;
+        case DataType::Type::INT8: function.template operator()<int8_t>(); return true;
+        case DataType::Type::INT16: function.template operator()<int16_t>(); return true;
+        case DataType::Type::INT32: function.template operator()<int32_t>(); return true;
+        case DataType::Type::INT64: function.template operator()<int64_t>(); return true;
+        case DataType::Type::FLOAT32: function.template operator()<float>(); return true;
+        case DataType::Type::FLOAT64: function.template operator()<double>(); return true;
+        case DataType::Type::BOOLEAN: function.template operator()<bool>(); return true;
+        case DataType::Type::CHAR: function.template operator()<char>(); return true;
+        default: return false;
+    }
+}
+
+/// A constant number, as the argument a kernel reads: written in its slot in the type the signature states, cast as
+/// castToType casts the value of a record
+struct ConstantNumber
+{
+    DataType::Type type;
+    std::array<int8_t, sizeof(MeosRuntime::Argument)> bytes{};
+};
+
+template <typename T>
+std::optional<ConstantNumber> literalNumber(const PhysicalFunction& function, const DataType::Type type)
+{
+    if (const auto constant = function.tryGetAs<ConstantValuePhysicalFunction<T>>())
+    {
+        ConstantNumber number{.type = type, .bytes = {}};
+        const T value = constant.value()->getValue();
+        std::memcpy(number.bytes.data(), &value, sizeof(T));
+        return number;
+    }
+    return std::nullopt;
+}
+
+/// The number a literal of any number type holds, with the type it holds it in
+std::optional<ConstantNumber> literalNumber(const PhysicalFunction& function)
+{
+    std::optional<ConstantNumber> found;
+    for (const auto type :
+         {DataType::Type::UINT8,
+          DataType::Type::UINT16,
+          DataType::Type::UINT32,
+          DataType::Type::UINT64,
+          DataType::Type::INT8,
+          DataType::Type::INT16,
+          DataType::Type::INT32,
+          DataType::Type::INT64,
+          DataType::Type::FLOAT32,
+          DataType::Type::FLOAT64,
+          DataType::Type::BOOLEAN,
+          DataType::Type::CHAR})
+    {
+        withNumberType(type, [&]<typename T>() { found = found ? found : literalNumber<T>(function, type); });
+    }
+    return found;
+}
+
+/// The number cast from the type it is held in to the type the kernel reads
+std::optional<ConstantNumber> castNumber(const ConstantNumber& number, const DataType::Type target)
+{
+    std::optional<ConstantNumber> cast;
+    withNumberType(
+        number.type,
+        [&]<typename From>()
+        {
+            From value;
+            std::memcpy(&value, number.bytes.data(), sizeof(From));
+            withNumberType(
+                target,
+                [&]<typename To>()
+                {
+                    ConstantNumber result{.type = target, .bytes = {}};
+                    const auto converted = static_cast<To>(value);
+                    std::memcpy(result.bytes.data(), &converted, sizeof(To));
+                    cast = result;
+                });
+        });
+    return cast;
+}
+
+/// The kernel called directly, outside a query, on the argument slots and the slot of a number it answers
+template <typename Kernel, size_t... Index>
+int8_t* callDirectly(Kernel kernel, std::vector<std::array<int8_t, sizeof(MeosRuntime::Argument)>>& slots, int8_t* out, std::index_sequence<Index...>)
+{
+    return kernel(slots[Index].data()..., out);
+}
+
 /// Whether the kernel answered no value
 bool answeredAbsent(const int8_t* answer)
 {
@@ -157,10 +257,143 @@ MeosPhysicalFunction::MeosPhysicalFunction(
 {
     PRECONDITION(this->argumentTypes.size() == this->arguments.size(), "a MEOS function takes one argument per type of its signature");
     PRECONDITION(this->inputTypes.size() == this->arguments.size(), "a MEOS function knows the data type of each argument");
+    fold();
+}
+
+void MeosPhysicalFunction::fold()
+{
+    /// A call of no argument is left to the query, as a function reading no value may answer differently each time
+    if (arguments.empty())
+    {
+        return;
+    }
+    Folded folded;
+    folded.nullable = answersNone;
+    folded.type = resultType;
+    /// Each argument's slot, and the bytes a variable-sized one names, which outlive the call
+    std::vector<std::array<int8_t, sizeof(MeosRuntime::Argument)>> slots(arguments.size());
+    for (size_t i = 0; i < arguments.size(); ++i)
+    {
+        const auto inner = arguments[i].tryGetAs<MeosPhysicalFunction>();
+        const Folded* innerAnswer = inner ? inner.value()->folded() : nullptr;
+        if (innerAnswer != nullptr)
+        {
+            folded.nullable = folded.nullable or innerAnswer->nullable;
+            folded.null = folded.null or innerAnswer->null;
+        }
+        if (argumentTypes[i] == DataType::Type::VARSIZED)
+        {
+            if (isVectorStructType(inputTypes[i]) or isFixedStructType(inputTypes[i]))
+            {
+                return;
+            }
+            const std::vector<int8_t>* bytes = nullptr;
+            if (const auto literal = arguments[i].tryGetAs<ConstantValueVariableSizePhysicalFunction>())
+            {
+                bytes = &literal.value()->getData();
+            }
+            else if (innerAnswer != nullptr and innerAnswer->type == DataType::Type::VARSIZED)
+            {
+                bytes = &innerAnswer->bytes;
+            }
+            else
+            {
+                return;
+            }
+            nameArgument(slots[i].data(), bytes->size(), bytes->data());
+            continue;
+        }
+        std::optional<ConstantNumber> number = literalNumber(arguments[i]);
+        if (not number and innerAnswer != nullptr and innerAnswer->type != DataType::Type::VARSIZED)
+        {
+            ConstantNumber held{.type = innerAnswer->type, .bytes = {}};
+            std::memcpy(held.bytes.data(), innerAnswer->bytes.data(), std::min(held.bytes.size(), innerAnswer->bytes.size()));
+            number = held;
+        }
+        if (not number)
+        {
+            return;
+        }
+        const auto cast = castNumber(*number, argumentTypes[i]);
+        if (not cast)
+        {
+            return;
+        }
+        slots[i] = cast->bytes;
+    }
+    if (folded.null)
+    {
+        /// An argument folded to no value: the call answers none without calling the kernel, as it does in a query
+        folded.bytes.assign(sizeof(int64_t), 0);
+        answer = std::make_shared<const Folded>(std::move(folded));
+        return;
+    }
+    std::array<int8_t, sizeof(int64_t)> out{};
+    int8_t* answered = nullptr;
+    try
+    {
+        answered = std::visit(
+            [&]<typename Kernel>(Kernel typedKernel)
+            { return callDirectly(typedKernel, slots, out.data(), std::make_index_sequence<KernelArity<Kernel>::value>{}); },
+            kernel);
+    }
+    catch (...)
+    {
+        /// The call fails: left to the query, which raises the error when it runs, as it does unfolded
+        return;
+    }
+    if (answersNone and answeredAbsent(answered))
+    {
+        folded.null = true;
+        folded.bytes.assign(sizeof(int64_t), 0);
+    }
+    else if (resultType != DataType::Type::VARSIZED)
+    {
+        folded.bytes.assign(out.begin(), out.end());
+    }
+    else
+    {
+        const auto length = answeredLength(answered);
+        folded.bytes.resize(length);
+        keepAnswer(folded.bytes.data(), answered, length);
+    }
+    answer = std::make_shared<const Folded>(std::move(folded));
+}
+
+VarVal MeosPhysicalFunction::answerOf(VariableSizedData value, const bool nullable, const nautilus::val<bool>& null, ArenaRef& arena) const
+{
+    if (not isMeosStructType(outputType))
+    {
+        return VarVal{value, nullable, null};
+    }
+    /// A MEOS answer is wrapped into the STRUCT of its type, laid out as ConstructStructPhysicalFunction lays one
+    const nautilus::val<int8_t*> cell = arena.allocateMemory(nautilus::val<size_t>(outputType.getSizeInBytesWithoutNull()));
+    const StructData wrapped{cell, outputType.fields};
+    wrapped.writeAt(size_t{0}, VarVal{value, false, nautilus::val<bool>(false)});
+    return VarVal{wrapped, nullable, null};
+}
+
+VarVal MeosPhysicalFunction::executeFolded(ArenaRef& arena) const
+{
+    /// The answer is read where the function keeps it, a constant of the compiled query
+    /// NOLINTBEGIN(cppcoreguidelines-pro-type-const-cast) - the answer is read, never written
+    auto* bytes = const_cast<int8_t*>(answer->bytes.data());
+    /// NOLINTEND(cppcoreguidelines-pro-type-const-cast)
+    const nautilus::val<bool> null = answer->null;
+    const auto isNullable = answer->nullable ? DataType::NULLABLE::IS_NULLABLE : DataType::NULLABLE::NOT_NULLABLE;
+    if (resultType != DataType::Type::VARSIZED)
+    {
+        return VarVal::readVarValFromMemory(nautilus::val<int8_t*>(bytes), DataType{resultType, isNullable}, null);
+    }
+    return answerOf(VariableSizedData(nautilus::val<int8_t*>(bytes), nautilus::val<uint64_t>(answer->bytes.size())), answer->nullable, null, arena);
 }
 
 VarVal MeosPhysicalFunction::execute(const Record& record, ArenaRef& arena) const
 {
+    if (answer)
+    {
+        return executeFolded(arena);
+    }
     std::vector<VarVal> values;
     values.reserve(arguments.size());
     bool nullable = false;
@@ -218,30 +451,22 @@ VarVal MeosPhysicalFunction::execute(const Record& record, ArenaRef& arena) cons
         pointers.emplace_back(slot);
     }
     const auto out = arena.allocateMemory(nautilus::val<size_t>(sizeof(int64_t)));
-    const auto answer = std::visit(
+    const auto kernelAnswer = std::visit(
         [&]<typename Kernel>(Kernel typedKernel)
         { return callKernel(typedKernel, null, pointers, out, std::make_index_sequence<KernelArity<Kernel>::value>{}); },
         kernel);
     if (answersNone)
     {
-        null = null or nautilus::invoke(answeredAbsent, answer);
+        null = null or nautilus::invoke(answeredAbsent, kernelAnswer);
     }
     if (resultType != DataType::Type::VARSIZED)
     {
         return VarVal::readVarValFromMemory(out, DataType{resultType, isNullable}, null);
     }
-    const auto length = nautilus::invoke(answeredLength, answer);
+    const auto length = nautilus::invoke(answeredLength, kernelAnswer);
     auto result = arena.allocateVariableSizedData(length);
-    nautilus::invoke(keepAnswer, result.getContent(), answer, length);
-    if (not isMeosStructType(outputType))
-    {
-        return VarVal{result, nullable, null};
-    }
-    /// A MEOS answer is wrapped into the STRUCT of its type, laid out as ConstructStructPhysicalFunction lays one
-    const nautilus::val<int8_t*> cell = arena.allocateMemory(nautilus::val<size_t>(outputType.getSizeInBytesWithoutNull()));
-    const StructData wrapped{cell, outputType.fields};
-    wrapped.writeAt(size_t{0}, VarVal{result, false, nautilus::val<bool>(false)});
-    return VarVal{wrapped, nullable, null};
+    nautilus::invoke(keepAnswer, result.getContent(), kernelAnswer, length);
+    return answerOf(result, nullable, null, arena);
 }
 
 }
