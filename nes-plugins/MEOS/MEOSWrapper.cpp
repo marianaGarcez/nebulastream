@@ -39,10 +39,11 @@ namespace MEOS
 {
 
 /// Global MEOS initialization
+/// MEOS keeps the state a call changes per thread (meos_errno, the WKT parser, the session timezone, the PROJ context and its
+/// caches are thread-local) and locks what threads share (the timezone and locale tables), so worker threads call it
+/// concurrently without a lock of ours; only its initialization runs once for the process, before any thread calls it.
 static bool meos_initialized = false;
-static std::mutex meos_init_mutex;
-static std::mutex meos_parse_mutex;
-static std::mutex meos_exec_mutex;
+static std::once_flag meos_init_once;
 
 static void cleanupMeos()
 {
@@ -55,8 +56,7 @@ static void cleanupMeos()
 
 static void ensureMeosInitialized()
 {
-    std::lock_guard<std::mutex> lk(meos_init_mutex);
-    if (!meos_initialized)
+    std::call_once(meos_init_once, []
     {
         /// Ensure a sane timezone environment before initializing MEOS (uses PostgreSQL tzdb)
         const char* tzEnv = std::getenv("TZ");
@@ -97,7 +97,7 @@ static void ensureMeosInitialized()
         meos_initialized = true;
         /// Register cleanup function to be called at program exit
         std::atexit(cleanupMeos);
-    }
+    });
 }
 
 Meos::Meos()
@@ -202,7 +202,6 @@ Meos::TemporalInstant::TemporalInstant(double lon, double lat, long long ts, int
     /// saves value parse time
     Temporal* temp = nullptr;
     {
-        std::lock_guard<std::mutex> lk(meos_parse_mutex);
         /// Create a geometric 2-dimensional point
         const GSERIALIZED* point = geompoint_make2d(srid, lon, lat);
         /// Apply timestamp to create a temporal instant
@@ -261,7 +260,6 @@ Meos::TemporalGeometry::TemporalGeometry(const std::string& wkt_string)
     /// Try temporal point parser first
     Temporal* temp = nullptr;
     {
-        std::lock_guard<std::mutex> lk(meos_parse_mutex);
         temp = tgeompoint_in(wkt_string.c_str());
     }
 
@@ -272,7 +270,6 @@ Meos::TemporalGeometry::TemporalGeometry(const std::string& wkt_string)
         if (auto pos = alt.find("Point("); pos != std::string::npos)
         {
             alt.replace(pos, 6, "POINT(");
-            std::lock_guard<std::mutex> lk2(meos_parse_mutex);
             temp = tgeompoint_in(alt.c_str());
         }
         else if (auto pos2 = alt.find("POINT("); pos2 != std::string::npos)
@@ -285,7 +282,6 @@ Meos::TemporalGeometry::TemporalGeometry(const std::string& wkt_string)
     /// Fall back to generic temporal geometry parser
     if (temp == nullptr)
     {
-        std::lock_guard<std::mutex> lk3(meos_parse_mutex);
         temp = tgeometry_in(wkt_string.c_str());
     }
 
@@ -329,7 +325,6 @@ Meos::StaticGeometry::StaticGeometry(const std::string& wkt_string)
 
     /// Use geom_in to parse static WKT geometry (no temporal component)
     {
-        std::lock_guard<std::mutex> lk(meos_parse_mutex);
         geometry = geom_in(wkt_string.c_str(), -1);
     }
 }
@@ -358,7 +353,6 @@ Meos::StaticGeometry::StaticGeometry(const uint32_t& wkbType, const int8_t* wkbC
 
             /// Use the ewkb constructor for geospatial types in meos
             {
-                std::lock_guard<std::mutex> lk(meos_parse_mutex);
                 geometry = geo_from_ewkb(reinterpret_cast<uint8_t*>(wkbBuffer.data()), contentSize, 4326);
                 return;
             }
@@ -440,7 +434,6 @@ Meos::TemporalSequence::TemporalSequence(const std::vector<TemporalInstant*>& in
     }
 
     {
-        std::lock_guard<std::mutex> lk(meos_parse_mutex);
         sequence = reinterpret_cast<Temporal*>(
             tsequence_make(rawInstants.data(), static_cast<int>(rawInstants.size()), true, true, DISCRETE, false));
     }
@@ -543,25 +536,21 @@ void Meos::ensureMeosInitialized()
 
 int Meos::safe_edwithin_tgeo_geo(const Temporal* temp, const GSERIALIZED* gs, double dist)
 {
-    std::lock_guard<std::mutex> lk(meos_exec_mutex);
     return edwithin_tgeo_geo(temp, gs, dist, /*spheroid*/ false);
 }
 
 int Meos::safe_eintersects_tgeo_geo(const Temporal* temp, const GSERIALIZED* gs)
 {
-    std::lock_guard<std::mutex> lk(meos_exec_mutex);
     return eintersects_tgeo_geo(temp, gs);
 }
 
 Temporal* Meos::safe_tgeo_at_stbox(const Temporal* temp, const STBox* box, bool border_inc)
 {
-    std::lock_guard<std::mutex> lk(meos_exec_mutex);
     return tgeo_at_stbox(temp, box, border_inc);
 }
 
 double Meos::safe_nad_tgeo_tgeo(const Temporal* temp1, const Temporal* temp2)
 {
-    std::lock_guard<std::mutex> lk(meos_exec_mutex);
     return nad_tgeo_tgeo(temp1, temp2, /*spheroid*/ false);
 }
 
@@ -572,7 +561,6 @@ Meos::SpatioTemporalBox::SpatioTemporalBox(const std::string& wkt_string)
     ensureMeosInitialized();
     /// Use MEOS stbox_in function to parse the WKT string
     {
-        std::lock_guard<std::mutex> lk(meos_parse_mutex);
         stbox_ptr = stbox_in(wkt_string.c_str());
         if (!stbox_ptr)
         {
@@ -656,7 +644,6 @@ Meos::SpatioTemporalBox::SpatioTemporalBox(double minX, double maxX, double minY
 {
     ensureMeosInitialized();
     {
-        std::lock_guard<std::mutex> lk(meos_parse_mutex);
         const TimestampTz convertedMinTs = convertEpochToTimestampTz(minTs);
         const TimestampTz convertedMaxTs = convertEpochToTimestampTz(maxTs);
         /// Create time span out of our ts (for now we assume they are inclusive)
