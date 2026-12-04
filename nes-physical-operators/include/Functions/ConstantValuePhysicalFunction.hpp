@@ -34,6 +34,9 @@ public:
 
     VarVal execute(const Record&, ArenaRef&) const { return VarVal(value); }
 
+    /// The constant, for a caller that computes with it before the query runs
+    [[nodiscard]] T getValue() const { return value; }
+
 private:
     const T value;
 };
